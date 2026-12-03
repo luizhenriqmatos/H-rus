@@ -19,7 +19,7 @@ Histórias:
 |---|---|---|
 | empresa | id uuid PK, nome, criada_em | nome 2–120 caracteres |
 | usuario | id uuid PK, empresa_id FK, nome, email, senha_hash, papel, totp_segredo_cifrado, totp_ativo, ativo, criado_em, ultimo_login_em | email único global (minúsculo); papel ∈ DONO, OPERADOR, CLIENTE, VISITANTE |
-| token_acesso | id uuid PK, usuario_id FK, tipo (CONVITE, REDEFINIR_SENHA), hash_token, expira_em, usado_em | guarda só o hash; convite expira em 72 h, redefinição em 30 min; uso único |
+| token_acesso | id uuid PK, usuario_id FK, empresa_id FK, tipo (CONVITE, REDEFINIR_SENHA), hash_token, expira_em, usado_em | guarda só o hash; convite expira em 72 h, redefinição em 30 min; uso único |
 | login_auditoria | id, email, empresa_id null, sucesso, motivo, ip, em | registra toda tentativa |
 | spring_session* | tabelas do Spring Session JDBC | sessões sobrevivem a reinício do contêiner |
 

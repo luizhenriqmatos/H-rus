@@ -1,0 +1,17 @@
+# Produção (Vercel). As variáveis PG* são criadas pela integração Neon; nenhum valor fica no repositório.
+spring:
+  datasource:
+    # Conexão com pooler do Neon para o app
+    url: jdbc:postgresql://${PGHOST}/${PGDATABASE}?sslmode=require
+    username: ${PGUSER}
+    password: ${PGPASSWORD}
+  flyway:
+    # Migrações vão direto ao banco (sem pooler), como o Neon recomenda para DDL
+    url: jdbc:postgresql://${PGHOST_UNPOOLED}/${PGDATABASE}?sslmode=require
+    user: ${PGUSER}
+    password: ${PGPASSWORD}
+
+management:
+  endpoint:
+    health:
+      show-details: never

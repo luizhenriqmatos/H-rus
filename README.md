@@ -35,4 +35,4 @@ Painel em http://localhost:8080 · e-mails de teste em http://localhost:8025.
 ## Segredos
 
 Nenhuma senha ou chave vai para o repositório. Em produção, tudo fica nas variáveis de ambiente da Vercel
-(lista em [`docs/deploy.md`](docs/deploy.md), que chega na tarefa T3).
+(lista em [`docs/deploy.md`](docs/deploy.md)).
