@@ -95,9 +95,9 @@ Comandos: build `./mvnw -B clean verify` · teste focado `./mvnw -B test -Dtest=
 
 # Módulo `conta` (spec: specs/SPEC-conta.md) — aguardando aprovação
 
-- [ ] **C1 Base: migração V3 e auditoria** (M) — V3; `Auditoria` (gravar e listar por empresa); auditar as ações que já existem (convite, aceite, desativar, redefinir senha). Teste: ação de A não aparece para B.
-- [ ] **C2 Minha conta: perfil, senha e e-mail** (M) — `/conta`, trocar nome, trocar senha (atual + sair dos outros), trocar e-mail com link de 24 h e aviso ao antigo.
-- [ ] **C3 2FA: códigos de recuperação e troca de celular** (M) — gerar 10 códigos (mostra uma vez), usar no login, trocar celular; DONO redefine 2FA de alguém.
-- [ ] **C4 Sessões abertas e histórico de acesso** (S) — guardar navegador/IP no login; listar e encerrar; últimas 20 tentativas.
-- [ ] **C5 Configurações da empresa** (M) — dados da empresa, exigir 2FA de clientes, sessão máxima por empresa, tela de auditoria.
-- [ ] **C6 Publicar e conferir** (S) — deploy, critérios 1–7 da spec na URL de produção.
+- [x] **C1 Base: migração V3 e auditoria** (M) — V3; `Auditoria` (gravar e listar por empresa); auditar as ações que já existem (convite, aceite, desativar, redefinir senha). Teste: ação de A não aparece para B.
+- [x] **C2 Minha conta: perfil, senha e e-mail** (M) — `/conta`, trocar nome, trocar senha (atual + sair dos outros), trocar e-mail com link de 24 h e aviso ao antigo.
+- [x] **C3 2FA: códigos de recuperação e troca de celular** (M) — gerar 10 códigos (mostra uma vez), usar no login, trocar celular; DONO redefine 2FA de alguém.
+- [x] **C4 Sessões abertas e histórico de acesso** (S) — guardar navegador/IP no login; listar e encerrar; últimas 20 tentativas.
+- [x] **C5 Configurações da empresa** (M) — dados da empresa, exigir 2FA de clientes, sessão máxima por empresa, tela de auditoria.
+- [x] **C6 Publicar e conferir** (S) — deploy, critérios 1–7 da spec na URL de produção.
