@@ -1,5 +1,6 @@
 package com.horus.config;
 
+import com.horus.identity.web.Sessoes;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,7 +13,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * Encerra a sessão 12 h depois do login, mesmo com uso contínuo. O limite por inatividade (30 min) fica
+ * Encerra a sessão depois da duração máxima definida pela empresa (padrão 12 h), mesmo com uso contínuo. O limite por inatividade (30 min) fica
  * a cargo do próprio Spring Session.
  */
 class FiltroDeSessaoMaxima extends OncePerRequestFilter {
@@ -40,6 +41,10 @@ class FiltroDeSessaoMaxima extends OncePerRequestFilter {
 
     private boolean expirou(HttpSession sessao) {
         long idadeMs = relogio.millis() - sessao.getCreationTime();
-        return idadeMs > DURACAO_MAXIMA.toMillis();
+        // Limite da empresa gravado no login; sem ele (ex.: no meio do login), vale o padrão de 12 h.
+        Duration limite = sessao.getAttribute(Sessoes.ATRIBUTO_SESSAO_MAX_HORAS) instanceof Integer horas
+                ? Duration.ofHours(horas)
+                : DURACAO_MAXIMA;
+        return idadeMs > limite.toMillis();
     }
 }

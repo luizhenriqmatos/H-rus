@@ -44,6 +44,7 @@ class LoginSucessoHandler implements AuthenticationSuccessHandler {
         } else {
             tentativas.registrarAcesso(usuario.id());
             Sessoes.marcarAparelho(requisicao);
+            requisicao.getSession().setAttribute(Sessoes.ATRIBUTO_SESSAO_MAX_HORAS, usuario.sessaoMaxHoras());
             padrao.onAuthenticationSuccess(requisicao, resposta, autenticacao);
         }
     }

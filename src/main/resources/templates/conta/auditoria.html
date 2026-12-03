@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: pagina(titulo='Auditoria', ativo='configuracoes', conteudo=~{::main})}">
+<body>
+<main class="pagina">
+    <header class="cabecalho">
+        <p class="rotulo">Configurações</p>
+        <h1>Auditoria</h1>
+        <p class="apoio">As últimas 100 ações na empresa. Os registros não podem ser editados nem apagados.</p>
+    </header>
+
+    <nav class="abas" aria-label="Seções de configurações">
+        <a th:href="@{/configuracoes}">Empresa e segurança</a>
+        <a class="ativo" th:href="@{/configuracoes/auditoria}" aria-current="page">Auditoria</a>
+    </nav>
+
+    <section class="cartao tabela-cartao" aria-label="Registros de auditoria">
+        <p class="dica-secao" th:if="${registros.isEmpty()}">Nenhuma ação registrada ainda.</p>
+        <table class="tabela" th:unless="${registros.isEmpty()}">
+            <thead><tr><th scope="col">Quando</th><th scope="col">Quem</th><th scope="col">Ação</th>
+                <th scope="col">Detalhe</th><th scope="col" class="col-email">Rede</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${registros}">
+                <td th:text="${hora.formatar(r.em())}">03/12/2026 10:00</td>
+                <td th:text="${r.quem()}">Luiz</td>
+                <td th:text="${r.acao().descricao()}">Convite enviado</td>
+                <td class="mono" th:text="${r.alvo() ?: '—'}">ana@x.com</td>
+                <td class="mono col-email" th:text="${r.ip() ?: '—'}">200.1.2.3</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

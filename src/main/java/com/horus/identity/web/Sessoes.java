@@ -16,6 +16,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class Sessoes {
 
+    /** Duração máxima desta sessão, em horas (regra da empresa no momento do login). */
+    public static final String ATRIBUTO_SESSAO_MAX_HORAS = "horus.sessaoMaxHoras";
+
     private final SecurityContextRepository contextos;
 
     Sessoes(SecurityContextRepository contextos) {
@@ -35,6 +38,7 @@ public class Sessoes {
         requisicao.getSession(true);
         // Id de sessão novo a cada mudança de nível: evita fixação de sessão.
         requisicao.changeSessionId();
+        requisicao.getSession().setAttribute(ATRIBUTO_SESSAO_MAX_HORAS, usuario.sessaoMaxHoras());
         contextos.saveContext(contexto, requisicao, resposta);
     }
 

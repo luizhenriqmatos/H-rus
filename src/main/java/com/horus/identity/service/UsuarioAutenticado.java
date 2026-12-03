@@ -29,9 +29,16 @@ public final class UsuarioAutenticado implements UserDetails, CredentialsContain
     private final Papel papel;
     private final boolean habilitado;
     private final boolean totpAtivo;
+    private final boolean exige2fa;
+    private final int sessaoMaxHoras;
     private String senhaHash;
 
     public UsuarioAutenticado(Usuario usuario) {
+        this(usuario, false, 12);
+    }
+
+    /** Com as regras da empresa: exigir 2FA de clientes e duração máxima da sessão. */
+    public UsuarioAutenticado(Usuario usuario, boolean empresaExige2faCliente, int sessaoMaxHoras) {
         this.id = usuario.getId();
         this.empresaId = usuario.getEmpresaId();
         this.email = usuario.getEmail();
@@ -39,6 +46,9 @@ public final class UsuarioAutenticado implements UserDetails, CredentialsContain
         this.papel = usuario.getPapel();
         this.senhaHash = usuario.getSenhaHash();
         this.totpAtivo = usuario.isTotpAtivo();
+        this.exige2fa =
+                usuario.getPapel().exige2fa() || (empresaExige2faCliente && usuario.getPapel() == Papel.CLIENTE);
+        this.sessaoMaxHoras = sessaoMaxHoras;
         // Visitante não entra com senha; usuário desativado ou sem senha definida também não.
         this.habilitado = usuario.isAtivo() && papel != Papel.VISITANTE && senhaHash != null;
     }
@@ -52,6 +62,8 @@ public final class UsuarioAutenticado implements UserDetails, CredentialsContain
         this.habilitado = base.habilitado;
         this.senhaHash = null;
         this.totpAtivo = totpAtivo;
+        this.exige2fa = base.exige2fa;
+        this.sessaoMaxHoras = base.sessaoMaxHoras;
     }
 
     /** Mesmo usuário, agora com 2FA ativo (após confirmar o primeiro código). */
@@ -114,7 +126,11 @@ public final class UsuarioAutenticado implements UserDetails, CredentialsContain
 
     /** Papel obriga 2FA e ainda não foi configurado. */
     public boolean precisaConfigurar2fa() {
-        return papel.exige2fa() && !totpAtivo;
+        return exige2fa && !totpAtivo;
+    }
+
+    public int sessaoMaxHoras() {
+        return sessaoMaxHoras;
     }
 
     /** Chamado pelo Spring Security logo após o login: o hash da senha não vai para a sessão. */

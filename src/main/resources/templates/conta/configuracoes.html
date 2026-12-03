@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: pagina(titulo='Configurações', ativo='configuracoes', conteudo=~{::main})}">
+<body>
+<main class="pagina pagina-estreita">
+    <header class="cabecalho">
+        <p class="rotulo">Configurações</p>
+        <h1 th:text="${empresa.nome}">Empresa</h1>
+        <p class="apoio">Valem para toda a empresa. Só o dono vê esta tela.</p>
+    </header>
+
+    <nav class="abas" aria-label="Seções de configurações">
+        <a class="ativo" th:href="@{/configuracoes}" aria-current="page">Empresa e segurança</a>
+        <a th:href="@{/configuracoes/auditoria}">Auditoria</a>
+    </nav>
+
+    <p class="aviso" role="status" th:if="${aviso}" th:text="${aviso}">Feito.</p>
+
+    <section class="cartao" aria-labelledby="t-dados">
+        <h2 id="t-dados" class="titulo-secao">Dados da empresa</h2>
+        <p class="aviso aviso-erro" role="alert" th:if="${erroSecao == 'dados'}" th:text="${erro}">Erro.</p>
+        <form class="formulario" method="post" th:action="@{/configuracoes/dados}">
+            <label class="campo">
+                <span>Nome</span>
+                <input type="text" name="nome" th:value="${empresa.nome}" required maxlength="120" autocomplete="organization">
+            </label>
+            <div class="formulario-linha">
+                <label class="campo campo-largo">
+                    <span>CPF ou CNPJ</span>
+                    <input type="text" name="documento" th:value="${empresa.documento}" inputmode="numeric" maxlength="18"
+                           autocomplete="off" placeholder="Só números ou com pontuação">
+                </label>
+                <label class="campo campo-largo">
+                    <span>Telefone com DDD</span>
+                    <input type="tel" name="telefone" th:value="${empresa.telefone}" maxlength="16" autocomplete="tel">
+                </label>
+            </div>
+            <label class="campo">
+                <span>Fuso horário</span>
+                <select name="fuso">
+                    <option th:each="f : ${fusos}" th:value="${f}" th:text="${f.replace('America/', '').replace('_', ' ')}"
+                            th:selected="${f == empresa.fusoHorario}">Bahia</option>
+                </select>
+                <small class="dica">Usado nos horários de acesso, gravações e eventos.</small>
+            </label>
+            <button class="botao botao-auto" type="submit">Salvar dados</button>
+        </form>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-seg">
+        <h2 id="t-seg" class="titulo-secao">Segurança</h2>
+        <p class="aviso aviso-erro" role="alert" th:if="${erroSecao == 'seguranca'}" th:text="${erro}">Erro.</p>
+        <form class="formulario" method="post" th:action="@{/configuracoes/seguranca}">
+            <label class="marcar">
+                <input type="checkbox" name="exigir2faCliente" value="true" th:checked="${empresa.exigir2faCliente}">
+                <span>Exigir verificação em duas etapas também dos clientes</span>
+            </label>
+            <p class="dica-secao">Dono e operador sempre usam. Ligando aqui, cada cliente configura o app no próximo login.</p>
+            <label class="campo campo-curto">
+                <span>Duração máxima da sessão (horas)</span>
+                <input type="number" name="sessaoMaxHoras" th:value="${empresa.sessaoMaxHoras}" min="1" max="24" required>
+                <small class="dica">Depois desse tempo a pessoa entra de novo, mesmo usando sem parar. De 1 a 24.</small>
+            </label>
+            <button class="botao botao-auto" type="submit">Salvar segurança</button>
+        </form>
+        <p class="dica-secao">Para quem perdeu o celular e os códigos de recuperação, use “Redefinir 2FA” em
+            <a th:href="@{/usuarios}">Usuários</a>.</p>
+    </section>
+</main>
+</body>
+</html>

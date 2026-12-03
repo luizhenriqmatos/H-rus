@@ -48,7 +48,7 @@ class SegurancaConfig {
                         .permitAll()
                         .requestMatchers("/entrar/codigo")
                         .hasAuthority(Autoridades.FATOR_PENDENTE)
-                        .requestMatchers("/usuarios/**")
+                        .requestMatchers("/usuarios/**", "/configuracoes/**")
                         .hasRole("DONO")
                         .requestMatchers("/2fa/configurar")
                         .hasAnyAuthority(Autoridades.CONFIGURAR_2FA, "ROLE_DONO", "ROLE_OPERADOR", "ROLE_CLIENTE")
