@@ -4,36 +4,36 @@ Comandos: build `./mvnw -B clean verify` · teste focado `./mvnw -B test -Dtest=
 
 ## Fase 1: Fundação
 
-- [ ] **T1 Esqueleto do projeto com layout e tokens de design** (M)
+- [x] **T1 Esqueleto do projeto com layout e tokens de design** (M)
   - Aceite: projeto Spring Boot 4.1.2/Java 21 compila; `GET /` devolve página com layout (menu lateral do Hórus, tokens do guia); Spotless e JaCoCo ligados.
   - Verificar: `./mvnw -B clean verify` verde; teste `HomeControllerTest` (200 e título "Hórus, o Sentinela").
   - Arquivos: `pom.xml`, `mvnw*`, `src/main/java/com/horus/HorusApplication.java`, `templates/fragments/layout.html`, `static/css/tokens.css`, teste.
   - Depende de: nada.
 
-- [ ] **T2 CI no GitHub Actions + ambiente de desenvolvimento** (S)
+- [x] **T2 CI no GitHub Actions + ambiente de desenvolvimento** (S)
   - Aceite: workflow roda `./mvnw -B clean verify` em push e PR; `infra/dev/compose.yml` com Postgres 16 e Mailpit; README com como rodar.
   - Verificar: CI verde no primeiro push.
   - Arquivos: `.github/workflows/ci.yml`, `infra/dev/compose.yml`, `README.md`, `.gitignore`.
   - Depende de: T1.
 
-- [ ] **T3 Publicar o esqueleto na Vercel com Postgres** (M)
+- [x] **T3 Publicar o esqueleto na Vercel com Postgres** (M)
   - Aceite: projeto Vercel ligado ao repositório; Postgres criado pelo Marketplace; `Dockerfile.vercel` sobe o app; `/` abre por HTTPS; `/actuator/health` diz banco UP; tempo de partida a frio medido.
   - Verificar: abrir a URL `*.vercel.app`; registrar tempo da primeira resposta.
   - Arquivos: `Dockerfile.vercel`, `vercel.json` (se preciso), `application-prod.yml`.
   - Depende de: T1, T2.
 
 ### Checkpoint 1
-- [ ] Build e CI verdes · [ ] `/` em HTTPS na Vercel · [ ] partida a frio aceitável (≤ 10 s) · [ ] revisar com Luiz
+- [x] Build e CI verdes · [x] `/` em HTTPS na Vercel · [x] partida a frio aceitável (≤ 10 s; medido 9,2 s em 03/12) · [ ] revisar com Luiz
 
 ## Fase 2: Entrar no sistema
 
-- [ ] **T4 Banco V1, entidades e isolamento por empresa** (M)
+- [x] **T4 Banco V1, entidades e isolamento por empresa** (M)
   - Aceite: Flyway `V1__identity.sql` (empresa, usuario, token_acesso, login_auditoria) + `V2__spring_session.sql`; entidades `Empresa`, `Usuario`, enum `Papel`; `TenantContext` + filtro Hibernate.
   - Verificar: `UsuarioRepositoryTest` e `IsolamentoEmpresaTest` (empresa A não enxerga dados de B).
   - Arquivos: migrations, `identity/domain/*`, `shared/tenant/*`, testes.
   - Depende de: T1.
 
-- [ ] **T5 Cadastro da empresa e login com senha** (M)
+- [x] **T5 Cadastro da empresa e login com senha** (M)
   - Aceite: `/cadastro` cria empresa + DONO (BCrypt 12, senha ≥ 10, ≠ e-mail); `/entrar` com e-mail/senha; `/sair`; sessão JDBC; CSRF em tudo.
   - Verificar: `CadastroFlowTest`, `LoginTest`, `CsrfTest` (POST sem token = 403).
   - Arquivos: `config/SecurityConfig`, `identity/web/CadastroController`, `identity/service/CadastroService`, templates, testes.
@@ -82,3 +82,10 @@ Comandos: build `./mvnw -B clean verify` · teste focado `./mvnw -B test -Dtest=
 
 ### Checkpoint 3
 - [ ] Critérios 1–10 conferidos · [ ] revisão final com Luiz antes de começar o módulo `cameras`
+
+## Notas de execução (03/12/2026)
+- Produção: https://horus-painel.vercel.app (branch `main`). T5 está em `feat/fundacao`, fora da produção até o 2FA (T6).
+- Partida a frio: 15,7 s → 9,2 s. Correções: cache CDS no mesmo caminho do treino, arquivos estáticos na CDN,
+  inicialização preguiçosa e região `gru1` junto do Neon (`sa-east-1`). O Neon também dorme quando ocioso (~3 s para acordar).
+- Achado da T5: o Spring Session ignorava `server.servlet.session.cookie.*`; cookie agora configurado em `SessaoConfig` e coberto por teste.
+- Testes locais rodam como usuário `dev` (o Postgres embutido não roda como root).
