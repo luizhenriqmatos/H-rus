@@ -8,6 +8,7 @@ gravação fora do local e acesso por usuário. Meta do Portão 1: piloto ≥ 30
 | Module id | Responsabilidade | Depende de |
 |---|---|---|
 | identity | Empresas (tenant), usuários, papéis (DONO, OPERADOR, CLIENTE, VISITANTE), login com 2FA, filtro por empresa em toda consulta | — |
+| conta | Minha conta (perfil, senha, e-mail, códigos de recuperação do 2FA, sessões abertas, histórico de acesso) e Configurações da empresa (dados, segurança, auditoria) | identity |
 | cameras | Clientes, locais e câmeras; cadastro por URL RTSP com teste de conexão; senha RTSP cifrada; retenção por câmera | identity |
 | access | Grupos de acesso: quais câmeras cada usuário vê e em que dias/horários | identity, cameras |
 | video-pipeline | Ingestão no MediaMTX, ao vivo no navegador, gravação em blocos de 1 min no armazenamento S3, player de gravação e recorte de trecho | cameras |
@@ -16,7 +17,7 @@ gravação fora do local e acesso por usuário. Meta do Portão 1: piloto ≥ 30
 | events-alerts | Fila de eventos com foto e clipe, assumir/encerrar com histórico, notificação (e-mail e push web), acionar sirene por webhook/relé | identity, cameras, health, ai-detection |
 | web-ui | Painel Thymeleaf no design do Hórus: Central, Câmeras, IA da câmera, Gravações, Acessos | todos acima (entregue fatia por fatia, junto de cada módulo) |
 
-Ordem de construção: identity → cameras → access, video-pipeline → health, ai-detection → events-alerts
+Ordem de construção: identity → conta → cameras → access, video-pipeline → health, ai-detection → events-alerts
 (web-ui é feito em fatias: cada módulo entrega a sua tela junto, não no fim)
 
 Fora do MVP (vai para "Próximo"/"Depois" no PRD): agente local ONVIF, app nativo iOS/Android, placas,
@@ -49,3 +50,11 @@ contagem/mapa de calor, white label, cobrança, integração Moni/Sigma, API pú
 3. **Câmeras do piloto:** já sabe marca/modelo das 4–6 câmeras da pousada e se elas têm RTSP? A internet de lá tem IP fixo ou vamos precisar do agente local já no MVP?
 4. **E-mail de alerta:** usa algum serviço (Resend, SendGrid, SMTP do seu domínio)?
 5. **Domínio:** tem domínio para o painel (ex.: painel.horus…)?
+
+## Decisões de 03/12/2026 (levantamento de câmeras e IA)
+- Novo módulo `conta` antes de `cameras` (pedido do Luiz após usar o painel).
+- Piloto: 3 câmeras Intelbras. Servidor de vídeo: Qnax ou HostGator (em decisão).
+- Ponte Hórus = PC (tipo NVR) no cliente, enviando o vídeo por conexão de saída.
+- Plano Básico grava contínuo; plano Pro também gera alertas com IA. Dias de retenção padrão: a definir.
+- IA: RF-DETR (Apache 2.0) no lugar do YOLO da Ultralytics (AGPL, exige licença paga em SaaS fechado). Suposição 5 atualizada.
+- Levantamento completo: doc "Hórus — Levantamento: Minha conta, Configurações, Câmeras e IA" (claude.ai/artifact/5JTZYCdW4Z6sCYuaGpaV5Z).

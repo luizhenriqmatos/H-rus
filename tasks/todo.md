@@ -92,3 +92,12 @@ Comandos: build `./mvnw -B clean verify` · teste focado `./mvnw -B test -Dtest=
 - T6: chave `HORUS_CHAVE_CIFRA` criada por Luiz na Vercel (Sensitive, só Production). Prévias de branch não têm a chave: telas de 2FA falham nelas.
 - T7: IP vem do `X-Forwarded-For` definido pela Vercel (`server.forward-headers-strategy: framework`).
 - T8–T10: e-mail por SMTP do Gmail (`HORUS_SMTP_USUARIO`, `HORUS_SMTP_SENHA_APP`, Sensitive, Production); espaços da senha de app são removidos no código. Sem essas variáveis o app só registra o assunto (nunca o link). Links usam `horus.url-publica`, nunca o cabeçalho Host.
+
+# Módulo `conta` (spec: specs/SPEC-conta.md) — aguardando aprovação
+
+- [ ] **C1 Base: migração V3 e auditoria** (M) — V3; `Auditoria` (gravar e listar por empresa); auditar as ações que já existem (convite, aceite, desativar, redefinir senha). Teste: ação de A não aparece para B.
+- [ ] **C2 Minha conta: perfil, senha e e-mail** (M) — `/conta`, trocar nome, trocar senha (atual + sair dos outros), trocar e-mail com link de 24 h e aviso ao antigo.
+- [ ] **C3 2FA: códigos de recuperação e troca de celular** (M) — gerar 10 códigos (mostra uma vez), usar no login, trocar celular; DONO redefine 2FA de alguém.
+- [ ] **C4 Sessões abertas e histórico de acesso** (S) — guardar navegador/IP no login; listar e encerrar; últimas 20 tentativas.
+- [ ] **C5 Configurações da empresa** (M) — dados da empresa, exigir 2FA de clientes, sessão máxima por empresa, tela de auditoria.
+- [ ] **C6 Publicar e conferir** (S) — deploy, critérios 1–7 da spec na URL de produção.
