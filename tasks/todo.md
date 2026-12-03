@@ -39,20 +39,20 @@ Comandos: build `./mvnw -B clean verify` · teste focado `./mvnw -B test -Dtest=
   - Arquivos: `config/SecurityConfig`, `identity/web/CadastroController`, `identity/service/CadastroService`, templates, testes.
   - Depende de: T4.
 
-- [ ] **T6 2FA: configurar e exigir no login** (M)
+- [x] **T6 2FA: configurar e exigir no login** (M)
   - Aceite: `/2fa/configurar` mostra QR e confirma 1º código; DONO/OPERADOR sem 2FA ficam presos nessa tela; login pede `/entrar/codigo`; segredo cifrado AES-GCM (`HORUS_CHAVE_CIFRA`).
   - Verificar: `DoisFatoresTest` (código certo entra, errado não, sem 2FA redireciona).
   - Arquivos: `identity/service/TotpService`, `shared/cripto/Cifra`, controller, templates, testes.
   - Depende de: T5.
 
-- [ ] **T7 Bloqueio por tentativas e auditoria de login** (S)
+- [x] **T7 Bloqueio por tentativas e auditoria de login** (S)
   - Aceite: 5 erros em 15 min por e-mail+IP bloqueiam 15 min; mensagem sempre genérica; `login_auditoria` grava sucesso/falha com IP.
   - Verificar: `BloqueioLoginTest`, `AuditoriaLoginTest`.
   - Arquivos: `identity/service/TentativasLogin`, handlers de sucesso/falha, testes.
   - Depende de: T5.
 
 ### Checkpoint 2
-- [ ] Cadastro → 2FA → login de ponta a ponta · [ ] isolamento e CSRF verdes · [ ] cobertura ≥ 80% em service · [ ] deploy de prévia na Vercel
+- [x] Cadastro → 2FA → login de ponta a ponta (testes + navegador local) · [x] isolamento e CSRF verdes · [x] cobertura ≥ 80% em service · [x] em produção (03/12) · [ ] Luiz criar a própria conta e ativar o 2FA no celular
 
 ## Fase 3: Gestão de pessoas
 
@@ -84,8 +84,10 @@ Comandos: build `./mvnw -B clean verify` · teste focado `./mvnw -B test -Dtest=
 - [ ] Critérios 1–10 conferidos · [ ] revisão final com Luiz antes de começar o módulo `cameras`
 
 ## Notas de execução (03/12/2026)
-- Produção: https://horus-painel.vercel.app (branch `main`). T5 está em `feat/fundacao`, fora da produção até o 2FA (T6).
+- Produção: https://horus-painel.vercel.app (branch `main`), com T1–T7.
 - Partida a frio: 15,7 s → 9,2 s. Correções: cache CDS no mesmo caminho do treino, arquivos estáticos na CDN,
   inicialização preguiçosa e região `gru1` junto do Neon (`sa-east-1`). O Neon também dorme quando ocioso (~3 s para acordar).
 - Achado da T5: o Spring Session ignorava `server.servlet.session.cookie.*`; cookie agora configurado em `SessaoConfig` e coberto por teste.
 - Testes locais rodam como usuário `dev` (o Postgres embutido não roda como root).
+- T6: chave `HORUS_CHAVE_CIFRA` criada por Luiz na Vercel (Sensitive, só Production). Prévias de branch não têm a chave: telas de 2FA falham nelas.
+- T7: IP vem do `X-Forwarded-For` definido pela Vercel (`server.forward-headers-strategy: framework`).
