@@ -28,6 +28,13 @@
             <li><span class="em-breve" title="Chega no próximo módulo">Eventos</span></li>
             <li><span class="em-breve" title="Chega no próximo módulo">Gravações</span></li>
         </ul>
+        <div class="quem" th:if="${usuarioAtual != null}">
+            <span class="quem-nome" th:text="${usuarioAtual.nome()}">Nome</span>
+            <span class="rotulo" th:text="${usuarioAtual.papel()}">DONO</span>
+            <form method="post" th:action="@{/sair}">
+                <button class="botao botao-texto" type="submit">Sair</button>
+            </form>
+        </div>
         <p class="rodape-lateral">v0.1 · MVP</p>
     </nav>
     <div id="conteudo" class="area" tabindex="-1">

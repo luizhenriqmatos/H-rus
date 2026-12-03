@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/acesso :: pagina(titulo='Entrar', conteudo=~{::main})}">
+<body>
+<main class="cartao acesso-cartao">
+    <h1>Entrar</h1>
+    <p class="apoio">Acesse o painel das suas câmeras.</p>
+
+    <p class="aviso aviso-erro" role="alert" th:if="${param.erro != null}">
+        E-mail ou senha incorretos. Confira e tente de novo.
+    </p>
+    <p class="aviso" role="status" th:if="${param.saiu != null}">Você saiu do painel.</p>
+    <p class="aviso" role="status" th:if="${param.expirou != null}">Sua sessão terminou. Entre de novo para continuar.</p>
+
+    <form class="formulario" method="post" th:action="@{/entrar}">
+        <label class="campo">
+            <span>E-mail</span>
+            <input type="email" name="email" autocomplete="username" required autofocus>
+        </label>
+        <label class="campo">
+            <span>Senha</span>
+            <input type="password" name="senha" autocomplete="current-password" required>
+        </label>
+        <button class="botao botao-principal" type="submit">Entrar</button>
+    </form>
+
+    <p class="rodape-form">
+        <a th:href="@{/senha/esqueci}">Esqueci a senha</a>
+        <span aria-hidden="true">·</span>
+        <a th:href="@{/cadastro}">Criar conta</a>
+    </p>
+</main>
+</body>
+</html>

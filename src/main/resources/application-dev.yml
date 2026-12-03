@@ -5,3 +5,8 @@ spring:
     password: horus-dev
   thymeleaf:
     cache: false
+
+horus:
+  sessao:
+    # localhost sem HTTPS
+    cookie-seguro: false

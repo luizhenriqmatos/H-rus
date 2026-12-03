@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/acesso :: pagina(titulo='Criar conta', conteudo=~{::main})}">
+<body>
+<main class="cartao acesso-cartao">
+    <h1>Criar conta</h1>
+    <p class="apoio">Cadastre sua empresa. Você será o dono da conta e poderá convidar sua equipe depois.</p>
+
+    <form class="formulario" method="post" th:action="@{/cadastro}" th:object="${form}" novalidate>
+        <label class="campo" th:classappend="${#fields.hasErrors('nomeEmpresa')} ? 'com-erro'">
+            <span>Nome da empresa</span>
+            <input type="text" th:field="*{nomeEmpresa}" autocomplete="organization" required maxlength="120"
+                   th:attr="aria-invalid=${#fields.hasErrors('nomeEmpresa')}, aria-describedby=${#fields.hasErrors('nomeEmpresa')} ? 'erro-nomeEmpresa'">
+            <small class="erro" id="erro-nomeEmpresa" th:if="${#fields.hasErrors('nomeEmpresa')}" th:errors="*{nomeEmpresa}"></small>
+        </label>
+        <label class="campo" th:classappend="${#fields.hasErrors('nome')} ? 'com-erro'">
+            <span>Seu nome</span>
+            <input type="text" th:field="*{nome}" autocomplete="name" required maxlength="120"
+                   th:attr="aria-invalid=${#fields.hasErrors('nome')}, aria-describedby=${#fields.hasErrors('nome')} ? 'erro-nome'">
+            <small class="erro" id="erro-nome" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></small>
+        </label>
+        <label class="campo" th:classappend="${#fields.hasErrors('email')} ? 'com-erro'">
+            <span>E-mail</span>
+            <input type="email" th:field="*{email}" autocomplete="email" required maxlength="254"
+                   th:attr="aria-invalid=${#fields.hasErrors('email')}, aria-describedby=${#fields.hasErrors('email')} ? 'erro-email'">
+            <small class="erro" id="erro-email" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+        </label>
+        <label class="campo" th:classappend="${#fields.hasErrors('senha')} ? 'com-erro'">
+            <span>Senha</span>
+            <input type="password" id="senha" name="senha" autocomplete="new-password" required minlength="10" maxlength="72"
+                   aria-describedby="dica-senha">
+            <small class="dica" id="dica-senha">Pelo menos 10 caracteres. Uma frase curta funciona bem.</small>
+            <small class="erro" th:if="${#fields.hasErrors('senha')}" th:errors="*{senha}"></small>
+        </label>
+        <button class="botao botao-principal" type="submit">Criar conta</button>
+    </form>
+
+    <p class="rodape-form">Já tem conta? <a th:href="@{/entrar}">Entrar</a></p>
+</main>
+</body>
+</html>

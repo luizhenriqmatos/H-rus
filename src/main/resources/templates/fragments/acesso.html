@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!--
+  Layout das telas sem login (entrar, cadastro, senha, convite).
+  Uso: <html th:replace="~{fragments/acesso :: pagina(titulo='Entrar', conteudo=~{::main})}">
+-->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:fragment="pagina(titulo, conteudo)">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' · Hórus, o Sentinela'">Hórus, o Sentinela</title>
+    <link rel="icon" th:href="@{/img/olho.svg}" type="image/svg+xml">
+    <link rel="stylesheet" th:href="@{/css/tokens.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="acesso">
+<div class="acesso-casca">
+    <a class="marca" th:href="@{/entrar}">
+        <img th:src="@{/img/olho.svg}" alt="" width="28" height="28">
+        <span>Hórus, o Sentinela</span>
+    </a>
+    <th:block th:replace="${conteudo}"/>
+</div>
+</body>
+</html>

@@ -45,6 +45,11 @@ spring:
         jdbc.time_zone: UTC
   flyway:
     locations: classpath:db/migration
+  session:
+    timeout: 30m
+    jdbc:
+      initialize-schema: never
+      cleanup-cron: "0 */10 * * * *"
   datasource:
     hikari:
       # Contêiner pequeno e Postgres com limite de conexões: pool enxuto
