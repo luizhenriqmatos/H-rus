@@ -1,6 +1,7 @@
 package com.horus.identity.web;
 
 import com.horus.identity.service.Autoridades;
+import com.horus.identity.service.TentativasLogin;
 import com.horus.identity.service.UsuarioAutenticado;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,11 +20,13 @@ import org.springframework.stereotype.Component;
 class LoginSucessoHandler implements AuthenticationSuccessHandler {
 
     private final Sessoes sessoes;
+    private final TentativasLogin tentativas;
     private final SavedRequestAwareAuthenticationSuccessHandler padrao =
             new SavedRequestAwareAuthenticationSuccessHandler();
 
-    LoginSucessoHandler(Sessoes sessoes) {
+    LoginSucessoHandler(Sessoes sessoes, TentativasLogin tentativas) {
         this.sessoes = sessoes;
+        this.tentativas = tentativas;
         padrao.setDefaultTargetUrl("/");
     }
 
@@ -39,6 +42,7 @@ class LoginSucessoHandler implements AuthenticationSuccessHandler {
             sessoes.entrar(usuario, Autoridades.so(Autoridades.CONFIGURAR_2FA), requisicao, resposta);
             resposta.sendRedirect(requisicao.getContextPath() + "/2fa/configurar");
         } else {
+            tentativas.registrarAcesso(usuario.id());
             padrao.onAuthenticationSuccess(requisicao, resposta, autenticacao);
         }
     }

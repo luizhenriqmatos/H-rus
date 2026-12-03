@@ -1,6 +1,8 @@
 package com.horus.config;
 
 import com.horus.identity.service.Autoridades;
+import com.horus.identity.service.TentativasLogin;
+import com.horus.identity.web.FiltroDeBloqueio;
 import com.horus.shared.tenant.FiltroDeEmpresa;
 import java.time.Clock;
 import org.springframework.context.annotation.Bean;
@@ -12,6 +14,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextHolderFilter;
 import org.springframework.security.web.context.SecurityContextRepository;
@@ -30,7 +33,8 @@ class SegurancaConfig {
             HttpSecurity http,
             Clock relogio,
             AuthenticationSuccessHandler loginSucesso,
-            AccessDeniedHandler acessoNegado)
+            AccessDeniedHandler acessoNegado,
+            TentativasLogin tentativas)
             throws Exception {
         return http.authorizeHttpRequests(regras -> regras.requestMatchers(PUBLICAS)
                         .permitAll()
@@ -58,6 +62,7 @@ class SegurancaConfig {
                                 + "frame-ancestors 'none'; form-action 'self'; base-uri 'self'"))
                         .referrerPolicy(ref -> ref.policy(ReferrerPolicy.SAME_ORIGIN)))
                 .addFilterBefore(new FiltroDeSessaoMaxima(relogio), SecurityContextHolderFilter.class)
+                .addFilterBefore(new FiltroDeBloqueio(tentativas), UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(new FiltroDeEmpresa(), AnonymousAuthenticationFilter.class)
                 .build();
     }

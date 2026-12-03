@@ -1,6 +1,8 @@
 package com.horus.identity.web;
 
+import com.horus.identity.domain.TentativaLogin.Motivo;
 import com.horus.identity.service.DoisFatoresService;
+import com.horus.identity.service.TentativasLogin;
 import com.horus.identity.service.UsuarioAutenticado;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -22,10 +24,12 @@ class DoisFatoresController {
 
     private final DoisFatoresService doisFatores;
     private final Sessoes sessoes;
+    private final TentativasLogin tentativas;
 
-    DoisFatoresController(DoisFatoresService doisFatores, Sessoes sessoes) {
+    DoisFatoresController(DoisFatoresService doisFatores, Sessoes sessoes, TentativasLogin tentativas) {
         this.doisFatores = doisFatores;
         this.sessoes = sessoes;
+        this.tentativas = tentativas;
     }
 
     // ---- Configurar (primeira vez) ----
@@ -52,6 +56,7 @@ class DoisFatoresController {
         }
         // Agora com 2FA: sessão completa, com o papel do usuário.
         sessoes.entrarCompleto(usuario.comTotpAtivo(), requisicao, resposta);
+        tentativas.registrarAcesso(usuario.id());
         return "redirect:/?2fa=ativado";
     }
 
@@ -70,11 +75,15 @@ class DoisFatoresController {
             HttpServletRequest requisicao,
             HttpServletResponse resposta) {
         HttpSession sessao = requisicao.getSession();
+        String ip = requisicao.getRemoteAddr();
         if (doisFatores.conferirNoLogin(usuario.id(), codigo)) {
             sessao.removeAttribute(ERROS_NA_SESSAO);
+            tentativas.registrar(usuario.getUsername(), usuario.empresaId(), Motivo.CODIGO_OK, ip);
+            tentativas.registrarAcesso(usuario.id());
             sessoes.entrarCompleto(usuario, requisicao, resposta);
             return "redirect:/";
         }
+        tentativas.registrar(usuario.getUsername(), usuario.empresaId(), Motivo.CODIGO_ERRADO, ip);
         int erros = (sessao.getAttribute(ERROS_NA_SESSAO) instanceof Integer n ? n : 0) + 1;
         if (erros >= MAXIMO_ERROS_CODIGO) {
             sessao.invalidate();
