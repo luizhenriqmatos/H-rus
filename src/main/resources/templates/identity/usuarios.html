@@ -59,6 +59,11 @@
                         <button class="botao botao-texto" type="submit"
                                 th:attr="aria-label='Reenviar convite para ' + ${u.email}">Reenviar</button>
                     </form>
+                    <form method="post" th:if="${u.ativo and u.totpAtivo and u.id != usuarioAtual.id()}"
+                          th:action="@{/usuarios/{id}/redefinir-2fa(id=${u.id})}">
+                        <button class="botao botao-texto" type="submit"
+                                th:attr="aria-label='Redefinir 2FA de ' + ${u.nome}">Redefinir 2FA</button>
+                    </form>
                     <form method="post" th:if="${u.ativo and u.id != usuarioAtual.id()}"
                           th:action="@{/usuarios/{id}/desativar(id=${u.id})}">
                         <button class="botao botao-texto" type="submit"

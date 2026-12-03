@@ -3,8 +3,48 @@
 <body>
 <section class="cartao" id="dois-fatores" aria-labelledby="t-2fa" th:fragment="secao">
     <h2 id="t-2fa" class="titulo-secao">Verificação em duas etapas</h2>
-    <p class="dica-secao" th:if="${eu.totpAtivo}"><span class="selo selo-ok">Ativa</span> O login pede o código do app autenticador.</p>
-    <p class="dica-secao" th:unless="${eu.totpAtivo}"><span class="selo selo-off">Desativada</span> Sua conta entra só com a senha.</p>
+    <p class="aviso aviso-erro" role="alert" th:if="${erroSecao == 'dois-fatores'}" th:text="${erro}">Erro.</p>
+
+    <th:block th:if="${codigosNovos}">
+        <p class="aviso" role="status">
+            Guarde estes 10 códigos num lugar seguro (gerenciador de senhas ou papel). Eles <strong>não aparecem de novo</strong>.
+            Cada um entra uma vez no lugar do código do app. Os códigos antigos deixaram de valer.
+        </p>
+        <ul class="codigos" aria-label="Códigos de recuperação">
+            <li th:each="c : ${codigosNovos}" th:text="${c}">ABCD-EFGH</li>
+        </ul>
+    </th:block>
+
+    <th:block th:if="${eu.totpAtivo}">
+        <p class="dica-secao"><span class="selo selo-ok">Ativa</span> O login pede o código do app autenticador.</p>
+        <p class="dica-secao">
+            Códigos de recuperação disponíveis: <strong th:text="${codigosRestantes}">0</strong> de 10.
+            <span th:if="${codigosRestantes == 0}">Gere agora: sem eles, perder o celular tranca você fora da conta.</span>
+        </p>
+        <form class="formulario formulario-linha" method="post" th:action="@{/conta/2fa/codigos}">
+            <label class="campo">
+                <span>Código do app agora</span>
+                <input class="campo-codigo" type="text" name="codigo" inputmode="numeric" pattern="[0-9 ]{6,7}"
+                       maxlength="7" autocomplete="one-time-code" required>
+            </label>
+            <button class="botao" type="submit">Gerar códigos de recuperação</button>
+        </form>
+        <form class="formulario formulario-linha" method="post" th:action="@{/conta/2fa/trocar}">
+            <label class="campo">
+                <span>Código do app agora</span>
+                <input class="campo-codigo" type="text" name="codigo" inputmode="numeric" pattern="[0-9 ]{6,7}"
+                       maxlength="7" autocomplete="one-time-code" required>
+            </label>
+            <button class="botao" type="submit">Trocar de celular</button>
+        </form>
+        <p class="dica-secao">Trocar de celular: confirme com o código do celular atual e escaneie um QR Code novo.
+            Perdeu o celular? Entre com um código de recuperação ou peça ao dono da empresa para redefinir o seu 2FA.</p>
+    </th:block>
+
+    <th:block th:unless="${eu.totpAtivo}">
+        <p class="dica-secao"><span class="selo selo-off">Desativada</span> Sua conta entra só com a senha.</p>
+        <a class="botao botao-auto" th:href="@{/2fa/configurar}">Ativar verificação em duas etapas</a>
+    </th:block>
 </section>
 </body>
 </html>

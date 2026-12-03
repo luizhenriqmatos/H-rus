@@ -21,13 +21,16 @@ public class UsuariosService {
     private final EncerradorDeSessoes sessoes;
     private final Clock relogio;
     private final Auditoria auditoria;
+    private final CodigosRecuperacaoService codigosRecuperacao;
 
     UsuariosService(
             UsuarioRepository usuarios,
             TokenAcessoRepository tokens,
             EncerradorDeSessoes sessoes,
             Clock relogio,
-            Auditoria auditoria) {
+            Auditoria auditoria,
+            CodigosRecuperacaoService codigosRecuperacao) {
+        this.codigosRecuperacao = codigosRecuperacao;
         this.usuarios = usuarios;
         this.tokens = tokens;
         this.sessoes = sessoes;
@@ -36,6 +39,22 @@ public class UsuariosService {
     }
 
     public static class NaoEncontrado extends RuntimeException {}
+
+    /**
+     * Apaga o 2FA de alguém que perdeu o celular e os códigos. A pessoa é desconectada e configura de novo no
+     * próximo login (se o papel exigir).
+     */
+    @Transactional
+    public void redefinir2fa(UUID alvoId, UUID quemPede) {
+        if (alvoId.equals(quemPede)) {
+            throw new CadastroRecusado("usuario", "Para trocar o seu próprio celular, use Minha conta.");
+        }
+        Usuario alvo = usuarios.findById(alvoId).orElseThrow(NaoEncontrado::new);
+        alvo.redefinir2fa();
+        codigosRecuperacao.invalidarTodos(alvo.getId());
+        sessoes.encerrarTodas(alvo.getEmail());
+        auditoria.registrar(Acao.DOIS_FATORES_REDEFINIDO, alvo.getEmail());
+    }
 
     @Transactional(readOnly = true)
     public List<Usuario> listar() {

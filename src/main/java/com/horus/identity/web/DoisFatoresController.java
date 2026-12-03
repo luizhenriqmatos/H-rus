@@ -1,6 +1,7 @@
 package com.horus.identity.web;
 
 import com.horus.identity.domain.TentativaLogin.Motivo;
+import com.horus.identity.service.CodigosRecuperacaoService;
 import com.horus.identity.service.DoisFatoresService;
 import com.horus.identity.service.TentativasLogin;
 import com.horus.identity.service.UsuarioAutenticado;
@@ -13,6 +14,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 class DoisFatoresController {
@@ -25,11 +27,17 @@ class DoisFatoresController {
     private final DoisFatoresService doisFatores;
     private final Sessoes sessoes;
     private final TentativasLogin tentativas;
+    private final CodigosRecuperacaoService codigosRecuperacao;
 
-    DoisFatoresController(DoisFatoresService doisFatores, Sessoes sessoes, TentativasLogin tentativas) {
+    DoisFatoresController(
+            DoisFatoresService doisFatores,
+            Sessoes sessoes,
+            TentativasLogin tentativas,
+            CodigosRecuperacaoService codigosRecuperacao) {
         this.doisFatores = doisFatores;
         this.sessoes = sessoes;
         this.tentativas = tentativas;
+        this.codigosRecuperacao = codigosRecuperacao;
     }
 
     // ---- Configurar (primeira vez) ----
@@ -72,15 +80,25 @@ class DoisFatoresController {
             @AuthenticationPrincipal UsuarioAutenticado usuario,
             @RequestParam(defaultValue = "") String codigo,
             Model model,
+            RedirectAttributes flash,
             HttpServletRequest requisicao,
             HttpServletResponse resposta) {
         HttpSession sessao = requisicao.getSession();
         String ip = requisicao.getRemoteAddr();
-        if (doisFatores.conferirNoLogin(usuario.id(), codigo)) {
+        boolean peloApp = doisFatores.conferirNoLogin(usuario.id(), codigo);
+        boolean porRecuperacao = !peloApp && codigosRecuperacao.usar(usuario.id(), codigo);
+        if (peloApp || porRecuperacao) {
             sessao.removeAttribute(ERROS_NA_SESSAO);
             tentativas.registrar(usuario.getUsername(), usuario.empresaId(), Motivo.CODIGO_OK, ip);
             tentativas.registrarAcesso(usuario.id());
             sessoes.entrarCompleto(usuario, requisicao, resposta);
+            if (porRecuperacao) {
+                flash.addFlashAttribute(
+                        "aviso",
+                        "Você entrou com um código de recuperação. Restam " + codigosRecuperacao.restantes(usuario.id())
+                                + ". Se perdeu o celular, configure o 2FA de novo em Minha conta.");
+                return "redirect:/conta";
+            }
             return "redirect:/";
         }
         tentativas.registrar(usuario.getUsername(), usuario.empresaId(), Motivo.CODIGO_ERRADO, ip);

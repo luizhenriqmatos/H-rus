@@ -77,6 +77,21 @@ class UsuariosController {
         return TELA;
     }
 
+    @PostMapping("/{id}/redefinir-2fa")
+    String redefinir2fa(
+            @PathVariable UUID id, @AuthenticationPrincipal UsuarioAutenticado dono, RedirectAttributes flash) {
+        try {
+            usuarios.redefinir2fa(id, dono.id());
+            flash.addFlashAttribute(
+                    "aviso", "2FA redefinido. A pessoa foi desconectada e configura o app de novo no próximo login.");
+        } catch (UsuariosService.NaoEncontrado e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        } catch (CadastroRecusado recusa) {
+            flash.addFlashAttribute("erro", recusa.getMessage());
+        }
+        return "redirect:/usuarios";
+    }
+
     @PostMapping("/{id}/desativar")
     String desativar(
             @PathVariable UUID id, @AuthenticationPrincipal UsuarioAutenticado dono, RedirectAttributes flash) {
