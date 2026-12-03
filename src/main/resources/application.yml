@@ -3,6 +3,20 @@ spring:
     name: horus
   thymeleaf:
     cache: true
+  web:
+    resources:
+      # Arquivos estáticos com hash no nome (app-3f2a....css): a CDN da Vercel guarda por 1 ano
+      # e não precisa acordar o contêiner para servi-los.
+      chain:
+        strategy:
+          content:
+            enabled: true
+            paths: /**
+      cache:
+        cachecontrol:
+          max-age: 365d
+          s-max-age: 365d
+          cache-public: true
 
 server:
   port: ${PORT:8080}

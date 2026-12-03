@@ -1,5 +1,8 @@
 # Produção (Vercel). As variáveis PG* são criadas pela integração Neon; nenhum valor fica no repositório.
 spring:
+  main:
+    # Monta cada componente só quando for usado: o contêiner acorda mais rápido
+    lazy-initialization: true
   datasource:
     # Conexão com pooler do Neon para o app
     url: jdbc:postgresql://${PGHOST}/${PGDATABASE}?sslmode=require

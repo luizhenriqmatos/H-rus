@@ -9,16 +9,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${titulo} + ' · Hórus, o Sentinela'">Hórus, o Sentinela</title>
-    <link rel="icon" href="/img/olho.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/css/tokens.css">
-    <link rel="stylesheet" href="/css/app.css">
+    <link rel="icon" th:href="@{/img/olho.svg}" type="image/svg+xml">
+    <link rel="stylesheet" th:href="@{/css/tokens.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="casca">
     <nav class="lateral" aria-label="Navegação principal">
         <a class="marca" href="/">
-            <img src="/img/olho.svg" alt="" width="24" height="24">
+            <img th:src="@{/img/olho.svg}" alt="" width="24" height="24">
             <span>Hórus</span>
         </a>
         <ul class="menu">

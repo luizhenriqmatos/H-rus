@@ -23,7 +23,7 @@ class InicioControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(view().name("inicio"))
                 .andExpect(content().string(containsString("<title>Início · Hórus, o Sentinela</title>")))
-                .andExpect(content().string(containsString("/css/tokens.css")))
+                .andExpect(content().string(containsString("/css/tokens-")))
                 .andExpect(content().string(containsString("aria-label=\"Navegação principal\"")));
     }
 }
