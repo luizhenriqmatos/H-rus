@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: pagina(titulo='Início', ativo='inicio', conteudo=~{::main})}">
+<body>
+<main class="pagina">
+    <header class="cabecalho">
+        <p class="rotulo">Painel</p>
+        <h1>Tudo sob <em>vigia</em>.</h1>
+        <p class="apoio">O painel está no ar. Câmeras, eventos e gravações entram aqui nos próximos módulos.</p>
+    </header>
+
+    <section class="grade" aria-label="Resumo">
+        <article class="cartao">
+            <p class="rotulo">Câmeras</p>
+            <p class="numero">0</p>
+            <p class="apoio">Nenhuma câmera cadastrada ainda.</p>
+        </article>
+        <article class="cartao">
+            <p class="rotulo">Eventos hoje</p>
+            <p class="numero">0</p>
+            <p class="apoio">Sem detecções para mostrar.</p>
+        </article>
+        <article class="cartao">
+            <p class="rotulo">Gravação</p>
+            <p class="numero">—</p>
+            <p class="apoio">Servidor de vídeo ainda não conectado.</p>
+        </article>
+    </section>
+</main>
+</body>
+</html>

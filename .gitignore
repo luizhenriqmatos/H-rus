@@ -1,0 +1,22 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+HELP.md
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# Segredos e ambiente local: nunca versionar
+.env
+.env.*
+!.env.exemplo
+*.local.yml
+application-local.yml
+
+.DS_Store
+.vercel

@@ -1,0 +1,37 @@
+/* Tokens do Hórus (guia de design do projeto). Toda cor, raio e fonte sai daqui. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+    /* Superfícies, do fundo para cima */
+    --sup-0: #000000;
+    --sup-1: #0e0f11;
+    --sup-2: #141617;
+    --sup-3: #1d2023;
+    --sup-roxa: #21223a;
+
+    /* Linhas */
+    --linha: #303438;
+    --linha-forte: #3a3d40;
+
+    /* Texto */
+    --texto: #ffffff;
+    --texto-2: #cfcfd3;
+    --texto-3: #a1a1aa;
+    --texto-4: #8d8d96;
+
+    /* Acentos: Live Wire só no CTA principal e numa palavra de título */
+    --violeta: #b6abff;
+    --live-wire: #eef35f;
+    --teal: #00cbaa;
+    --alerta: #ff6b6b;
+
+    /* Forma */
+    --raio-pilula: 50px;
+    --raio-cartao: 12px;
+    --raio-campo: 8px;
+    --sombra-fio: inset 0 0 0 0.5px var(--linha);
+
+    /* Tipo */
+    --fonte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fonte-mono: "JetBrains Mono", ui-monospace, monospace;
+}
