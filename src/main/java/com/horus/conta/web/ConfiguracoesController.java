@@ -82,7 +82,23 @@ class ConfiguracoesController {
     }
 
     private void preencher(Model model) {
-        model.addAttribute("empresa", configuracoes.empresa());
+        var empresa = configuracoes.empresa();
+        model.addAttribute("empresa", empresa);
+        model.addAttribute("documento", formatarDocumento(empresa.getDocumento()));
         model.addAttribute("fusos", ConfiguracoesService.FUSOS);
+    }
+
+    /** 11222333000181 vira 11.222.333/0001-81; CPF vira 123.456.789-09. */
+    static String formatarDocumento(String d) {
+        if (d == null) {
+            return "";
+        }
+        if (d.length() == 14) {
+            return d.replaceFirst("(\\d{2})(\\d{3})(\\d{3})(\\d{4})(\\d{2})", "$1.$2.$3/$4-$5");
+        }
+        if (d.length() == 11) {
+            return d.replaceFirst("(\\d{3})(\\d{3})(\\d{3})(\\d{2})", "$1.$2.$3-$4");
+        }
+        return d;
     }
 }

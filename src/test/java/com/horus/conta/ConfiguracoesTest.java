@@ -74,6 +74,8 @@ class ConfiguracoesTest extends BancoDeTeste {
         var e = empresas.findById(empresaId).orElseThrow();
         assertThat(e.getDocumento()).isEqualTo("11222333000181");
         assertThat(e.getTelefone()).isEqualTo("71999990000");
+        assertThat(dono.abrir(get("/configuracoes")).getResponse().getContentAsString())
+                .contains("11.222.333/0001-81");
     }
 
     @Test
