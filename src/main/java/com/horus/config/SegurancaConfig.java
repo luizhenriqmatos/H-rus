@@ -40,6 +40,8 @@ class SegurancaConfig {
                         .permitAll()
                         .requestMatchers("/entrar/codigo")
                         .hasAuthority(Autoridades.FATOR_PENDENTE)
+                        .requestMatchers("/usuarios/**")
+                        .hasRole("DONO")
                         .requestMatchers("/2fa/configurar")
                         .hasAnyAuthority(Autoridades.CONFIGURAR_2FA, "ROLE_DONO", "ROLE_OPERADOR", "ROLE_CLIENTE")
                         // Painel: só com login completo (senha + código, quando exigido)

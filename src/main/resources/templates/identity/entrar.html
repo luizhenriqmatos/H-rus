@@ -10,6 +10,8 @@
         E-mail ou senha incorretos. Confira e tente de novo.
     </p>
     <p class="aviso" role="status" th:if="${param.saiu != null}">Você saiu do painel.</p>
+    <p class="aviso" role="status" th:if="${param.convite != null}">Acesso criado. Entre com seu e-mail e a senha que você escolheu.</p>
+    <p class="aviso" role="status" th:if="${param.senha != null}">Senha alterada. Entre com a senha nova.</p>
     <p class="aviso" role="status" th:if="${param.expirou != null}">Sua sessão terminou. Entre de novo para continuar.</p>
 
     <form class="formulario" method="post" th:action="@{/entrar}">

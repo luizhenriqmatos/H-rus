@@ -58,5 +58,10 @@ spring:
       idle-timeout: 60000
 
 horus:
+  # Endereço público usado nos links dos e-mails. Nunca derivado do cabeçalho Host da requisição.
+  url-publica: ${HORUS_URL_PUBLICA:https://horus-painel.vercel.app}
+  smtp:
+    usuario: ${HORUS_SMTP_USUARIO:}
+    senha: ${HORUS_SMTP_SENHA_APP:}
   # 32 bytes aleatórios em Base64. Em produção vem da variável HORUS_CHAVE_CIFRA (Sensitive na Vercel).
   chave-cifra: ${HORUS_CHAVE_CIFRA:}

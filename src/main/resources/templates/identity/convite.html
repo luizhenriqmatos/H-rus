@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/acesso :: pagina(titulo='Aceitar convite', conteudo=~{::main})}">
+<body>
+<main class="cartao acesso-cartao">
+    <p class="rotulo" th:text="${empresa}">Empresa</p>
+    <h1>Criar seu acesso</h1>
+    <p class="apoio">Você foi convidado como <strong class="mono" th:text="${email}">email</strong>.</p>
+
+    <p class="aviso aviso-erro" role="alert" th:if="${erro}" th:text="${erro}">Erro.</p>
+
+    <form class="formulario" method="post" th:action="@{/convite}">
+        <input type="hidden" name="token" th:value="${token}">
+        <label class="campo">
+            <span>Seu nome</span>
+            <input type="text" name="nome" th:value="${nome}" autocomplete="name" required maxlength="120" autofocus>
+        </label>
+        <label class="campo">
+            <span>Senha</span>
+            <input type="password" name="senha" autocomplete="new-password" required minlength="10" maxlength="72"
+                   aria-describedby="dica-senha">
+            <small class="dica" id="dica-senha">Pelo menos 10 caracteres. Uma frase curta funciona bem.</small>
+        </label>
+        <button class="botao botao-principal" type="submit">Criar acesso</button>
+    </form>
+</main>
+</body>
+</html>

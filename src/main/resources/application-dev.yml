@@ -7,6 +7,12 @@ spring:
     cache: false
 
 horus:
+  url-publica: http://localhost:8080
+  # Mailpit (infra/dev/compose.yml): e-mails aparecem em http://localhost:8025
+  smtp:
+    host: localhost
+    porta: 1025
+    tls: false
   # Chave só de desenvolvimento (zeros). Nunca usar fora da máquina local.
   chave-cifra: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   sessao:

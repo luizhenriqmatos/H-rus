@@ -24,6 +24,9 @@
         <ul class="menu">
             <li><a href="/" th:classappend="${ativo == 'inicio'} ? 'ativo'"
                    th:attr="aria-current=${ativo == 'inicio'} ? 'page'">Início</a></li>
+            <li th:if="${usuarioAtual != null and usuarioAtual.papel().name() == 'DONO'}">
+                <a href="/usuarios" th:href="@{/usuarios}" th:classappend="${ativo == 'usuarios'} ? 'ativo'"
+                   th:attr="aria-current=${ativo == 'usuarios'} ? 'page'">Usuários</a></li>
             <li><span class="em-breve" title="Chega no próximo módulo">Câmeras</span></li>
             <li><span class="em-breve" title="Chega no próximo módulo">Eventos</span></li>
             <li><span class="em-breve" title="Chega no próximo módulo">Gravações</span></li>

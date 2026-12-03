@@ -20,6 +20,8 @@ public final class RodarLocal {
                 "--spring.datasource.url=" + postgres.getJdbcUrl("postgres", "postgres"),
                 "--spring.datasource.username=postgres",
                 "--spring.datasource.password=postgres",
-                "--server.port=" + System.getProperty("porta", "8080"));
+                "--server.port=" + System.getProperty("porta", "8080"),
+                // Sem Mailpit rodando: e-mails só vão para o log
+                "--horus.smtp.host=");
     }
 }

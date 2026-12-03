@@ -56,19 +56,19 @@ Comandos: build `./mvnw -B clean verify` · teste focado `./mvnw -B test -Dtest=
 
 ## Fase 3: Gestão de pessoas
 
-- [ ] **T8 Convite por e-mail e lista de usuários** (M)
+- [x] **T8 Convite por e-mail e lista de usuários** (M)
   - Aceite: `/usuarios` (só DONO) lista a empresa; convite gera token (hash, 72 h, uso único) e e-mail; `/convite?token=` define nome e senha.
   - Verificar: `ConviteTest` (token reusado/expirado falha; outra empresa = 404).
   - Arquivos: `identity/web/UsuarioController`, `ConviteService`, `EnviadorEmail` (+ impl SMTP e memória), templates, testes.
   - Depende de: T6.
 
-- [ ] **T9 Desativar usuário (derruba sessões)** (S)
+- [x] **T9 Desativar usuário (derruba sessões)** (S)
   - Aceite: DONO desativa; sessões do usuário são apagadas; próxima requisição dele vai para `/entrar`.
   - Verificar: `DesativarUsuarioTest`.
   - Arquivos: `UsuarioService`, controller, teste.
   - Depende de: T8.
 
-- [ ] **T10 Recuperação de senha** (S)
+- [x] **T10 Recuperação de senha** (S)
   - Aceite: `/senha/esqueci` responde igual para e-mail existente ou não; link de 30 min, uso único; `/senha/nova` troca a senha.
   - Verificar: `RecuperarSenhaTest`.
   - Arquivos: `RecuperacaoSenhaService`, controller, templates, teste.
@@ -91,3 +91,4 @@ Comandos: build `./mvnw -B clean verify` · teste focado `./mvnw -B test -Dtest=
 - Testes locais rodam como usuário `dev` (o Postgres embutido não roda como root).
 - T6: chave `HORUS_CHAVE_CIFRA` criada por Luiz na Vercel (Sensitive, só Production). Prévias de branch não têm a chave: telas de 2FA falham nelas.
 - T7: IP vem do `X-Forwarded-For` definido pela Vercel (`server.forward-headers-strategy: framework`).
+- T8–T10: e-mail por SMTP do Gmail (`HORUS_SMTP_USUARIO`, `HORUS_SMTP_SENHA_APP`, Sensitive, Production); espaços da senha de app são removidos no código. Sem essas variáveis o app só registra o assunto (nunca o link). Links usam `horus.url-publica`, nunca o cabeçalho Host.

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: pagina(titulo='Usuários', ativo='usuarios', conteudo=~{::main})}">
+<body>
+<main class="pagina">
+    <header class="cabecalho">
+        <p class="rotulo">Equipe</p>
+        <h1>Usuários</h1>
+        <p class="apoio">Convide operadores da central e clientes que acompanham as próprias câmeras.</p>
+    </header>
+
+    <p class="aviso" role="status" th:if="${aviso}" th:text="${aviso}">Convite enviado.</p>
+    <p class="aviso aviso-erro" role="alert" th:if="${erro}" th:text="${erro}">Erro.</p>
+
+    <section class="cartao" aria-labelledby="titulo-convite">
+        <h2 id="titulo-convite" class="titulo-secao">Convidar pessoa</h2>
+        <form class="formulario formulario-linha" method="post" th:action="@{/usuarios/convites}"
+              th:object="${convite}" novalidate>
+            <label class="campo campo-largo" th:classappend="${#fields.hasErrors('email')} ? 'com-erro'">
+                <span>E-mail</span>
+                <input type="email" th:field="*{email}" autocomplete="off" required maxlength="254"
+                       th:attr="aria-invalid=${#fields.hasErrors('email')}">
+                <small class="erro" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+            </label>
+            <label class="campo" th:classappend="${#fields.hasErrors('papel')} ? 'com-erro'">
+                <span>Papel</span>
+                <select th:field="*{papel}">
+                    <option value="OPERADOR">Operador</option>
+                    <option value="CLIENTE">Cliente</option>
+                </select>
+                <small class="erro" th:if="${#fields.hasErrors('papel')}" th:errors="*{papel}"></small>
+            </label>
+            <button class="botao botao-principal" type="submit">Enviar convite</button>
+        </form>
+        <p class="dica-secao">Operador entra com senha e código do celular. Cliente entra só com a senha.</p>
+    </section>
+
+    <section class="cartao tabela-cartao" aria-labelledby="titulo-lista">
+        <h2 id="titulo-lista" class="titulo-secao">Pessoas da empresa</h2>
+        <table class="tabela">
+            <thead>
+            <tr><th scope="col">Nome</th><th scope="col" class="col-email">E-mail</th><th scope="col">Papel</th>
+                <th scope="col">Situação</th><th scope="col"><span class="sr">Ações</span></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.nome}">Ana</td>
+                <td class="mono col-email" th:text="${u.email}">ana@x.com</td>
+                <td th:text="${#strings.capitalize(#strings.toLowerCase(u.papel))}">Dono</td>
+                <td>
+                    <span class="selo selo-ok" th:if="${u.ativo and !u.convitePendente()}">Ativo</span>
+                    <span class="selo selo-espera" th:if="${u.convitePendente()}">Convite pendente</span>
+                    <span class="selo selo-off" th:unless="${u.ativo}">Desativado</span>
+                </td>
+                <td class="acoes">
+                    <form method="post" th:if="${u.convitePendente()}" th:action="@{/usuarios/convites}">
+                        <input type="hidden" name="email" th:value="${u.email}">
+                        <input type="hidden" name="papel" th:value="${u.papel}">
+                        <button class="botao botao-texto" type="submit"
+                                th:attr="aria-label='Reenviar convite para ' + ${u.email}">Reenviar</button>
+                    </form>
+                    <form method="post" th:if="${u.ativo and u.id != usuarioAtual.id()}"
+                          th:action="@{/usuarios/{id}/desativar(id=${u.id})}">
+                        <button class="botao botao-texto" type="submit"
+                                th:attr="aria-label='Desativar ' + ${u.nome}">Desativar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

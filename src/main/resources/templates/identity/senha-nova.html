@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/acesso :: pagina(titulo='Nova senha', conteudo=~{::main})}">
+<body>
+<main class="cartao acesso-cartao">
+    <h1>Nova senha</h1>
+    <p class="apoio">Ao salvar, todas as sessões abertas da sua conta serão encerradas.</p>
+
+    <p class="aviso aviso-erro" role="alert" th:if="${erro}" th:text="${erro}">Erro.</p>
+
+    <form class="formulario" method="post" th:action="@{/senha/nova}">
+        <input type="hidden" name="token" th:value="${token}">
+        <label class="campo">
+            <span>Senha nova</span>
+            <input type="password" name="senha" autocomplete="new-password" required minlength="10" maxlength="72"
+                   autofocus aria-describedby="dica-senha">
+            <small class="dica" id="dica-senha">Pelo menos 10 caracteres.</small>
+        </label>
+        <button class="botao botao-principal" type="submit">Salvar senha</button>
+    </form>
+</main>
+</body>
+</html>

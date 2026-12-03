@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/acesso :: pagina(titulo='Link inválido', conteudo=~{::main})}">
+<body>
+<main class="cartao acesso-cartao">
+    <h1>Link inválido</h1>
+    <p class="apoio">
+        Este link já foi usado ou expirou. Convites valem por 72 horas; links de senha, por 30 minutos.
+    </p>
+    <p class="rodape-form">
+        <a th:href="@{/senha/esqueci}">Pedir novo link de senha</a>
+        <span aria-hidden="true">·</span>
+        <a th:href="@{/entrar}">Entrar</a>
+    </p>
+</main>
+</body>
+</html>

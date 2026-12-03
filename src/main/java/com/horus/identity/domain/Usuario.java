@@ -65,6 +65,15 @@ public class Usuario {
         return email.strip().toLowerCase(Locale.ROOT);
     }
 
+    public void definirNome(String nome) {
+        this.nome = nome.strip();
+    }
+
+    /** Convidado que ainda não aceitou: tem conta, mas sem senha definida. */
+    public boolean convitePendente() {
+        return senhaHash == null && ativo;
+    }
+
     public void definirSenha(String hash) {
         this.senhaHash = hash;
     }

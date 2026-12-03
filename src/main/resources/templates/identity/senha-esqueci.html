@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/acesso :: pagina(titulo='Esqueci a senha', conteudo=~{::main})}">
+<body>
+<main class="cartao acesso-cartao">
+    <h1>Esqueci a senha</h1>
+
+    <th:block th:if="${param.enviado != null}">
+        <p class="aviso" role="status">
+            Se houver uma conta com esse e-mail, enviamos um link para criar uma senha nova. Ele vale por 30 minutos.
+            Confira também a caixa de spam.
+        </p>
+        <p class="rodape-form"><a th:href="@{/entrar}">Voltar para entrar</a></p>
+    </th:block>
+
+    <th:block th:if="${param.enviado == null}">
+        <p class="apoio">Informe o e-mail da sua conta. Enviaremos um link para escolher uma senha nova.</p>
+        <form class="formulario" method="post" th:action="@{/senha/esqueci}">
+            <label class="campo">
+                <span>E-mail</span>
+                <input type="email" name="email" autocomplete="username" required autofocus maxlength="254">
+            </label>
+            <button class="botao botao-principal" type="submit">Enviar link</button>
+        </form>
+        <p class="rodape-form"><a th:href="@{/entrar}">Voltar para entrar</a></p>
+    </th:block>
+</main>
+</body>
+</html>
