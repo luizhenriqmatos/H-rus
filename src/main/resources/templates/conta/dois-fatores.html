@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section class="cartao" id="dois-fatores" aria-labelledby="t-2fa" th:fragment="secao">
+    <h2 id="t-2fa" class="titulo-secao">Verificação em duas etapas</h2>
+    <p class="dica-secao" th:if="${eu.totpAtivo}"><span class="selo selo-ok">Ativa</span> O login pede o código do app autenticador.</p>
+    <p class="dica-secao" th:unless="${eu.totpAtivo}"><span class="selo selo-off">Desativada</span> Sua conta entra só com a senha.</p>
+</section>
+</body>
+</html>

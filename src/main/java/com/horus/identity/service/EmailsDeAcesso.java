@@ -67,6 +67,37 @@ class EmailsDeAcesso {
                                 + " e-mail: sua senha continua a mesma.")));
     }
 
+    void confirmarEmailNovo(String para, String token) {
+        String link = urlPublica + "/conta/email/confirmar?token=" + URLEncoder.encode(token, StandardCharsets.UTF_8);
+        String texto = """
+                Você pediu para usar este endereço na sua conta do Hórus.
+
+                Para confirmar, abra o link abaixo (vale por 24 horas e funciona uma única vez):
+                %s
+
+                Se não foi você, ignore este e-mail: nada muda na conta.
+                """.formatted(link);
+        enviador.enviar(new Mensagem(
+                para,
+                "Confirme seu novo e-mail no Hórus",
+                texto,
+                html(
+                        "Confirme seu novo e-mail",
+                        "Você pediu para usar este endereço na sua conta do Hórus.",
+                        "Confirmar e-mail",
+                        link,
+                        "O link vale por 24 horas e funciona uma única vez. Se não foi você, ignore este e-mail.")));
+    }
+
+    void avisoEmailTrocado(String para, String novo) {
+        String texto = """
+                O e-mail da sua conta do Hórus foi trocado para %s.
+
+                Se não foi você, responda a este e-mail ou fale com o dono da sua empresa no Hórus imediatamente.
+                """.formatted(novo);
+        enviador.enviar(new Mensagem(para, "O e-mail da sua conta do Hórus foi trocado", texto, null));
+    }
+
     private static String html(String titulo, String paragrafo, String botao, String link, String rodape) {
         String l = HtmlUtils.htmlEscape(link);
         return """

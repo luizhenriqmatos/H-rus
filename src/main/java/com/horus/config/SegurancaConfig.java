@@ -25,7 +25,15 @@ class SegurancaConfig {
 
     /** Rotas abertas sem login. Todo o resto exige usuário autenticado. */
     private static final String[] PUBLICAS = {
-        "/entrar", "/cadastro", "/senha/**", "/convite", "/error", "/css/**", "/img/**", "/actuator/health/**"
+        "/entrar",
+        "/cadastro",
+        "/senha/**",
+        "/convite",
+        "/conta/email/confirmar",
+        "/error",
+        "/css/**",
+        "/img/**",
+        "/actuator/health/**"
     };
 
     @Bean

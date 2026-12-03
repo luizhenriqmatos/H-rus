@@ -27,12 +27,16 @@
             <li th:if="${usuarioAtual != null and usuarioAtual.papel().name() == 'DONO'}">
                 <a href="/usuarios" th:href="@{/usuarios}" th:classappend="${ativo == 'usuarios'} ? 'ativo'"
                    th:attr="aria-current=${ativo == 'usuarios'} ? 'page'">Usuários</a></li>
+            <li th:if="${usuarioAtual != null and usuarioAtual.papel().name() == 'DONO'}">
+                <a href="/configuracoes" th:href="@{/configuracoes}" th:classappend="${ativo == 'configuracoes'} ? 'ativo'"
+                   th:attr="aria-current=${ativo == 'configuracoes'} ? 'page'">Configurações</a></li>
             <li><span class="em-breve" title="Chega no próximo módulo">Câmeras</span></li>
             <li><span class="em-breve" title="Chega no próximo módulo">Eventos</span></li>
             <li><span class="em-breve" title="Chega no próximo módulo">Gravações</span></li>
         </ul>
         <div class="quem" th:if="${usuarioAtual != null}">
-            <span class="quem-nome" th:text="${usuarioAtual.nome()}">Nome</span>
+            <a class="quem-nome" th:href="@{/conta}" th:classappend="${ativo == 'conta'} ? 'ativo'"
+               th:text="${usuarioAtual.nome()}" title="Minha conta">Nome</a>
             <span class="rotulo" th:text="${usuarioAtual.papel()}">DONO</span>
             <form method="post" th:action="@{/sair}">
                 <button class="botao botao-texto" type="submit">Sair</button>

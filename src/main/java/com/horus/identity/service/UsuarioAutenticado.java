@@ -43,11 +43,11 @@ public final class UsuarioAutenticado implements UserDetails, CredentialsContain
         this.habilitado = usuario.isAtivo() && papel != Papel.VISITANTE && senhaHash != null;
     }
 
-    private UsuarioAutenticado(UsuarioAutenticado base, boolean totpAtivo) {
+    private UsuarioAutenticado(UsuarioAutenticado base, String nome, boolean totpAtivo) {
         this.id = base.id;
         this.empresaId = base.empresaId;
         this.email = base.email;
-        this.nome = base.nome;
+        this.nome = nome;
         this.papel = base.papel;
         this.habilitado = base.habilitado;
         this.senhaHash = null;
@@ -56,7 +56,17 @@ public final class UsuarioAutenticado implements UserDetails, CredentialsContain
 
     /** Mesmo usuário, agora com 2FA ativo (após confirmar o primeiro código). */
     public UsuarioAutenticado comTotpAtivo() {
-        return new UsuarioAutenticado(this, true);
+        return new UsuarioAutenticado(this, nome, true);
+    }
+
+    /** Mesmo usuário com o nome novo (após editar o perfil). */
+    public UsuarioAutenticado comNome(String novoNome) {
+        return new UsuarioAutenticado(this, novoNome, totpAtivo);
+    }
+
+    /** Mesmo usuário sem 2FA (após pedir para trocar de celular). */
+    public UsuarioAutenticado semTotp() {
+        return new UsuarioAutenticado(this, nome, false);
     }
 
     @Override

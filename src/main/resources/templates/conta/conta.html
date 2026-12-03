@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: pagina(titulo='Minha conta', ativo='conta', conteudo=~{::main})}">
+<body>
+<main class="pagina pagina-estreita">
+    <header class="cabecalho">
+        <p class="rotulo">Minha conta</p>
+        <h1 th:text="${eu.nome}">Luiz</h1>
+        <p class="apoio mono" th:text="${eu.email}">luiz@exemplo.com</p>
+    </header>
+
+    <nav class="abas" aria-label="Seções da conta">
+        <a class="ativo" th:href="@{/conta}" aria-current="page">Perfil e segurança</a>
+        <a th:href="@{/conta/sessoes}">Sessões abertas</a>
+        <a th:href="@{/conta/acessos}">Histórico de acesso</a>
+    </nav>
+
+    <p class="aviso" role="status" th:if="${aviso}" th:text="${aviso}">Feito.</p>
+
+    <section class="cartao" id="perfil" aria-labelledby="t-perfil">
+        <h2 id="t-perfil" class="titulo-secao">Perfil</h2>
+        <p class="aviso aviso-erro" role="alert" th:if="${erroSecao == 'perfil'}" th:text="${erro}">Erro.</p>
+        <form class="formulario formulario-linha" method="post" th:action="@{/conta/perfil}">
+            <label class="campo campo-largo">
+                <span>Nome</span>
+                <input type="text" name="nome" th:value="${eu.nome}" required maxlength="120" autocomplete="name">
+            </label>
+            <button class="botao" type="submit">Salvar nome</button>
+        </form>
+    </section>
+
+    <section class="cartao" id="email" aria-labelledby="t-email">
+        <h2 id="t-email" class="titulo-secao">E-mail</h2>
+        <p class="dica-secao">O e-mail novo só passa a valer depois que você abrir o link que enviaremos para ele.
+            Depois da troca, todas as sessões são encerradas e o endereço antigo recebe um aviso.</p>
+        <p class="aviso aviso-erro" role="alert" th:if="${erroSecao == 'email'}" th:text="${erro}">Erro.</p>
+        <form class="formulario formulario-linha" method="post" th:action="@{/conta/email}">
+            <label class="campo campo-largo">
+                <span>E-mail novo</span>
+                <input type="email" name="emailNovo" th:value="${emailNovo}" required maxlength="254" autocomplete="email">
+            </label>
+            <label class="campo">
+                <span>Senha atual</span>
+                <input type="password" name="senhaAtual" required autocomplete="current-password">
+            </label>
+            <button class="botao" type="submit">Enviar link</button>
+        </form>
+    </section>
+
+    <section class="cartao" id="senha" aria-labelledby="t-senha">
+        <h2 id="t-senha" class="titulo-secao">Senha</h2>
+        <p class="aviso aviso-erro" role="alert" th:if="${erroSecao == 'senha'}" th:text="${erro}">Erro.</p>
+        <form class="formulario" method="post" th:action="@{/conta/senha}">
+            <div class="formulario-linha">
+                <label class="campo campo-largo">
+                    <span>Senha atual</span>
+                    <input type="password" name="senhaAtual" required autocomplete="current-password">
+                </label>
+                <label class="campo campo-largo">
+                    <span>Senha nova</span>
+                    <input type="password" name="senhaNova" required minlength="10" maxlength="72" autocomplete="new-password">
+                </label>
+            </div>
+            <label class="marcar">
+                <input type="checkbox" name="sairDosOutros" value="true" checked>
+                <span>Sair dos outros aparelhos</span>
+            </label>
+            <button class="botao botao-principal botao-auto" type="submit">Trocar senha</button>
+        </form>
+    </section>
+
+    <th:block th:replace="~{conta/dois-fatores :: secao}"/>
+</main>
+</body>
+</html>

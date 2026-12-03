@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 
 /** Troca o que a sessão permite (ex.: de "falta o código" para "logado"), sempre com id de sessão novo. */
 @Component
-class Sessoes {
+public class Sessoes {
 
     private final SecurityContextRepository contextos;
 
@@ -21,7 +21,7 @@ class Sessoes {
         this.contextos = contextos;
     }
 
-    void entrar(
+    public void entrar(
             UsuarioAutenticado usuario,
             Collection<? extends GrantedAuthority> permissoes,
             HttpServletRequest requisicao,
@@ -37,7 +37,18 @@ class Sessoes {
         contextos.saveContext(contexto, requisicao, resposta);
     }
 
-    void entrarCompleto(UsuarioAutenticado usuario, HttpServletRequest requisicao, HttpServletResponse resposta) {
+    /** Troca os dados do usuário guardados na sessão (ex.: nome novo) sem mudar permissões nem o id da sessão. */
+    public void atualizar(UsuarioAutenticado usuario, HttpServletRequest requisicao, HttpServletResponse resposta) {
+        var atual = SecurityContextHolder.getContext().getAuthentication();
+        var autenticacao = UsernamePasswordAuthenticationToken.authenticated(usuario, null, atual.getAuthorities());
+        SecurityContext contexto = SecurityContextHolder.createEmptyContext();
+        contexto.setAuthentication(autenticacao);
+        SecurityContextHolder.setContext(contexto);
+        contextos.saveContext(contexto, requisicao, resposta);
+    }
+
+    public void entrarCompleto(
+            UsuarioAutenticado usuario, HttpServletRequest requisicao, HttpServletResponse resposta) {
         entrar(usuario, usuario.getAuthorities(), requisicao, resposta);
     }
 }
