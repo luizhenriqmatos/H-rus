@@ -3,6 +3,9 @@
       th:replace="~{fragments/layout :: pagina(titulo='Início', ativo='inicio', conteudo=~{::main})}">
 <body>
 <main class="pagina">
+    <p class="aviso" role="status" th:if="${param['2fa'] != null}">
+        Verificação em duas etapas ativada. A partir de agora, o login pede o código do app.
+    </p>
     <header class="cabecalho">
         <p class="rotulo">Painel</p>
         <h1>Tudo sob <em>vigia</em>.</h1>

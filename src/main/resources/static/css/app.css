@@ -49,6 +49,8 @@ h1 em { font-style: normal; color: var(--live-wire); }
     .lateral { width: auto; flex-direction: row; align-items: center; padding: 10px 12px; gap: 12px; overflow-x: auto; }
     .menu { flex-direction: row; }
     .rodape-lateral { display: none; }
+    .quem { margin: 0 0 0 auto; padding: 0; border: 0; flex-direction: row; align-items: center; flex: none; }
+    .quem-nome, .quem .rotulo { display: none; }
     .area { padding: 24px 16px; }
 }
 
@@ -98,3 +100,21 @@ h1 em { font-style: normal; color: var(--live-wire); }
 .quem-nome { color: var(--texto); font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .quem form { margin: 0; }
 .quem .botao-texto { padding: 6px 0; }
+
+/* 2FA */
+.acesso-largo { max-width: 520px; }
+.campo-codigo { font: 500 22px/1 var(--fonte-mono) !important; letter-spacing: 0.3em; text-align: center; }
+.passos { list-style: none; counter-reset: passo; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 24px; }
+.passos > li { counter-increment: passo; display: flex; flex-direction: column; gap: 8px; padding-left: 36px; position: relative; }
+.passos > li::before {
+    content: counter(passo); position: absolute; left: 0; top: 0;
+    width: 24px; height: 24px; border-radius: var(--raio-pilula);
+    background: var(--sup-3); color: var(--texto); font: 500 12px/24px var(--fonte-mono); text-align: center;
+}
+.passo-titulo { color: var(--texto); font-weight: 500; }
+.passos .apoio { margin: 0; }
+.passos .formulario { margin-top: 4px; }
+.qr { background: #fff; border-radius: var(--raio-campo); padding: 8px; width: 200px; height: 200px; }
+.sem-camera summary { cursor: pointer; color: var(--violeta); font-size: 13px; }
+.segredo { display: block; margin-top: 8px; padding: 10px 12px; background: var(--sup-2); border-radius: var(--raio-campo); font: 500 14px/1.5 var(--fonte-mono); color: var(--texto); word-break: break-all; user-select: all; }
+.rodape-form .botao-texto { font-size: 13px; }

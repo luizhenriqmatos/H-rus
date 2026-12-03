@@ -49,16 +49,16 @@ class CadastroELoginTest extends BancoDeTeste {
                 .param("senha", senha);
     }
 
-    /** A sessão fica no banco (Spring Session): o teste segue o cookie como um navegador faria. */
-    void abrePainelCom(MvcResult resultado) throws Exception {
+    /** Sessão no banco (Spring Session): confere o cookie e que ele já abre a próxima tela. */
+    void conferirCookie(MvcResult resultado) throws Exception {
         Cookie sessao = resultado.getResponse().getCookie("HORUS_SESSAO");
         assertThat(sessao).as("cookie de sessão").isNotNull();
         assertThat(sessao.isHttpOnly()).isTrue();
         assertThat(sessao.getSecure()).isTrue();
         assertThat(sessao.getAttribute("SameSite")).isEqualTo("Lax");
-        mvc.perform(get("/").cookie(sessao))
+        mvc.perform(get("/2fa/configurar").cookie(sessao))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Luiz")));
+                .andExpect(content().string(containsString("Proteja sua conta")));
     }
 
     @Test
@@ -81,9 +81,9 @@ class CadastroELoginTest extends BancoDeTeste {
         String email = emailNovo();
 
         var resultado = mvc.perform(cadastro(email, SENHA))
-                .andExpect(redirectedUrl("/"))
+                .andExpect(redirectedUrl("/2fa/configurar"))
                 .andReturn();
-        abrePainelCom(resultado);
+        conferirCookie(resultado);
 
         var dono = TenantContext.comoSistema(() -> usuarios.findByEmail(email)).orElseThrow();
         assertThat(dono.getPapel()).isEqualTo(Papel.DONO);
@@ -122,15 +122,15 @@ class CadastroELoginTest extends BancoDeTeste {
     }
 
     @Test
-    void loginComSenhaCertaEntra() throws Exception {
+    void loginDeDonoSem2faLevaParaConfigurar() throws Exception {
         String email = emailNovo();
         mvc.perform(cadastro(email, SENHA));
 
         var resultado = mvc.perform(
                         post("/entrar").with(csrf()).param("email", email).param("senha", SENHA))
-                .andExpect(redirectedUrl("/"))
+                .andExpect(redirectedUrl("/2fa/configurar"))
                 .andReturn();
-        abrePainelCom(resultado);
+        conferirCookie(resultado);
     }
 
     @Test

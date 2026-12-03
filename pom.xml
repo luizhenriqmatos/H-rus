@@ -23,6 +23,7 @@
         <palantir-java-format.version>2.103.0</palantir-java-format.version>
         <jacoco.version>0.8.16</jacoco.version>
         <embedded-postgres.version>2.2.3</embedded-postgres.version>
+        <totp.version>1.7.1</totp.version>
     </properties>
 
     <dependencies>
@@ -62,6 +63,23 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-session-jdbc</artifactId>
+        </dependency>
+        <!-- Códigos de 6 dígitos (TOTP, RFC 6238) e QR Code para o app autenticador -->
+        <dependency>
+            <groupId>dev.samstevens.totp</groupId>
+            <artifactId>totp</artifactId>
+            <version>${totp.version}</version>
+            <exclusions>
+                <!-- Só servem para linha de comando e formatos de imagem que não usamos -->
+                <exclusion>
+                    <groupId>com.beust</groupId>
+                    <artifactId>jcommander</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.github.jai-imageio</groupId>
+                    <artifactId>jai-imageio-core</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.postgresql</groupId>

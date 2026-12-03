@@ -1,16 +1,13 @@
 package com.horus.identity.web;
 
 import com.horus.identity.domain.Usuario;
+import com.horus.identity.service.Autoridades;
 import com.horus.identity.service.CadastroRecusado;
 import com.horus.identity.service.CadastroService;
 import com.horus.identity.service.UsuarioAutenticado;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.context.SecurityContext;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -26,11 +23,11 @@ class CadastroController {
     private static final String TELA = "identity/cadastro";
 
     private final CadastroService cadastro;
-    private final SecurityContextRepository contextos;
+    private final Sessoes sessoes;
 
-    CadastroController(CadastroService cadastro, SecurityContextRepository contextos) {
+    CadastroController(CadastroService cadastro, Sessoes sessoes) {
         this.cadastro = cadastro;
-        this.contextos = contextos;
+        this.sessoes = sessoes;
     }
 
     @GetMapping
@@ -55,21 +52,8 @@ class CadastroController {
             erros.rejectValue(recusa.campo(), "recusado", recusa.getMessage());
             return TELA;
         }
-        entrarComo(dono, requisicao, resposta);
-        return "redirect:/";
-    }
-
-    /** Já deixa o dono logado; troca o id da sessão para evitar fixação de sessão. */
-    private void entrarComo(Usuario usuario, HttpServletRequest requisicao, HttpServletResponse resposta) {
-        UsuarioAutenticado principal = new UsuarioAutenticado(usuario);
-        principal.eraseCredentials();
-        var autenticacao =
-                UsernamePasswordAuthenticationToken.authenticated(principal, null, principal.getAuthorities());
-        SecurityContext contexto = SecurityContextHolder.createEmptyContext();
-        contexto.setAuthentication(autenticacao);
-        SecurityContextHolder.setContext(contexto);
-        requisicao.getSession(true);
-        requisicao.changeSessionId();
-        contextos.saveContext(contexto, requisicao, resposta);
+        // Dono precisa de 2FA: entra só com permissão para configurar o app autenticador.
+        sessoes.entrar(new UsuarioAutenticado(dono), Autoridades.so(Autoridades.CONFIGURAR_2FA), requisicao, resposta);
+        return "redirect:/2fa/configurar";
     }
 }

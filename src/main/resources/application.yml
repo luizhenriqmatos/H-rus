@@ -56,3 +56,7 @@ spring:
       maximum-pool-size: 3
       minimum-idle: 0
       idle-timeout: 60000
+
+horus:
+  # 32 bytes aleatórios em Base64. Em produção vem da variável HORUS_CHAVE_CIFRA (Sensitive na Vercel).
+  chave-cifra: ${HORUS_CHAVE_CIFRA:}

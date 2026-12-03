@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/acesso :: pagina(titulo='Proteja sua conta', conteudo=~{::main})}">
+<body>
+<main class="cartao acesso-cartao acesso-largo">
+    <p class="rotulo">Verificação em duas etapas</p>
+    <h1>Proteja sua conta</h1>
+    <p class="apoio" th:if="${obrigatorio}">
+        Quem gerencia câmeras entra com senha <strong>e</strong> um código do celular. Leva um minuto.
+    </p>
+
+    <p class="aviso aviso-erro" role="alert" th:if="${erro}" th:text="${erro}">Código não confere.</p>
+
+    <ol class="passos">
+        <li>
+            <span class="passo-titulo">Instale um app autenticador</span>
+            <span class="apoio">Google Authenticator, Microsoft Authenticator ou Authy. Todos gratuitos.</span>
+        </li>
+        <li>
+            <span class="passo-titulo">Escaneie o QR Code com o app</span>
+            <img class="qr" th:src="${qrCode}" width="200" height="200"
+                 alt="QR Code para adicionar o Hórus ao app autenticador">
+            <details class="sem-camera">
+                <summary>Não consegue escanear? Digite esta chave</summary>
+                <code class="segredo" th:text="${segredo}">ABCD EFGH</code>
+            </details>
+        </li>
+        <li>
+            <span class="passo-titulo">Digite o código que aparecer no app</span>
+            <form class="formulario" method="post" th:action="@{/2fa/configurar}">
+                <label class="campo">
+                    <span>Código de 6 dígitos</span>
+                    <input class="campo-codigo" type="text" name="codigo" inputmode="numeric" pattern="[0-9 ]{6,7}"
+                           maxlength="7" autocomplete="one-time-code" required>
+                </label>
+                <button class="botao botao-principal" type="submit">Ativar e entrar</button>
+            </form>
+        </li>
+    </ol>
+</main>
+</body>
+</html>

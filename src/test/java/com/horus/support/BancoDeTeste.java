@@ -27,5 +27,7 @@ public abstract class BancoDeTeste {
         registro.add("spring.datasource.url", () -> POSTGRES.getJdbcUrl("postgres", "postgres"));
         registro.add("spring.datasource.username", () -> "postgres");
         registro.add("spring.datasource.password", () -> "postgres");
+        // Chave de cifra só para testes (32 bytes zerados)
+        registro.add("horus.chave-cifra", () -> "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=");
     }
 }

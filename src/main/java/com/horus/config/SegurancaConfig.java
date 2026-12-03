@@ -1,5 +1,6 @@
 package com.horus.config;
 
+import com.horus.identity.service.Autoridades;
 import com.horus.shared.tenant.FiltroDeEmpresa;
 import java.time.Clock;
 import org.springframework.context.annotation.Bean;
@@ -8,7 +9,9 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
+import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextHolderFilter;
 import org.springframework.security.web.context.SecurityContextRepository;
@@ -23,19 +26,30 @@ class SegurancaConfig {
     };
 
     @Bean
-    SecurityFilterChain cadeia(HttpSecurity http, Clock relogio) throws Exception {
+    SecurityFilterChain cadeia(
+            HttpSecurity http,
+            Clock relogio,
+            AuthenticationSuccessHandler loginSucesso,
+            AccessDeniedHandler acessoNegado)
+            throws Exception {
         return http.authorizeHttpRequests(regras -> regras.requestMatchers(PUBLICAS)
                         .permitAll()
+                        .requestMatchers("/entrar/codigo")
+                        .hasAuthority(Autoridades.FATOR_PENDENTE)
+                        .requestMatchers("/2fa/configurar")
+                        .hasAnyAuthority(Autoridades.CONFIGURAR_2FA, "ROLE_DONO", "ROLE_OPERADOR", "ROLE_CLIENTE")
+                        // Painel: só com login completo (senha + código, quando exigido)
                         .anyRequest()
-                        .authenticated())
+                        .hasAnyRole("DONO", "OPERADOR", "CLIENTE"))
                 .formLogin(form -> form.loginPage("/entrar")
                         .loginProcessingUrl("/entrar")
                         .usernameParameter("email")
                         .passwordParameter("senha")
-                        .defaultSuccessUrl("/", false)
+                        .successHandler(loginSucesso)
                         .failureUrl("/entrar?erro")
                         .permitAll())
                 .logout(sair -> sair.logoutUrl("/sair").logoutSuccessUrl("/entrar?saiu"))
+                .exceptionHandling(erros -> erros.accessDeniedHandler(acessoNegado))
                 .securityContext(contexto -> contexto.securityContextRepository(repositorioDeContexto()))
                 .headers(cabecalhos -> cabecalhos
                         .contentSecurityPolicy(csp -> csp.policyDirectives("default-src 'self'; "

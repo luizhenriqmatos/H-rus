@@ -69,8 +69,11 @@ public class Usuario {
         this.senhaHash = hash;
     }
 
-    public void ativar2fa(String segredoCifrado) {
-        this.totpSegredoCifrado = segredoCifrado;
+    /** Ativa o 2FA com o segredo já preparado (ver {@link #prepararSegredo2fa}). */
+    public void ativar2fa() {
+        if (totpSegredoCifrado == null) {
+            throw new IllegalStateException("Nenhum segredo 2FA preparado");
+        }
         this.totpAtivo = true;
     }
 

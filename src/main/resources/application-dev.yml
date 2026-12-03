@@ -7,6 +7,8 @@ spring:
     cache: false
 
 horus:
+  # Chave só de desenvolvimento (zeros). Nunca usar fora da máquina local.
+  chave-cifra: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   sessao:
     # localhost sem HTTPS
     cookie-seguro: false
