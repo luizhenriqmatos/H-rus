@@ -3,6 +3,7 @@
 - Projeto Vercel: `horus-painel` (time "Luiz's projects"), ligado a `luizhenriqmatos/H-rus`.
 - Branch de produção: `main`. Cada push em outra branch gera uma prévia.
 - A Vercel constrói o `Dockerfile.vercel` (runtime Container, beta) e roteia todo o tráfego para ele.
+- Região das funções: `gru1` (São Paulo), a mesma do banco Neon (`sa-east-1`).
 - O contêiner desliga após 5 min sem tráfego em produção (30 s em prévia); a primeira requisição depois disso acorda o app.
 
 ## Variáveis de ambiente
