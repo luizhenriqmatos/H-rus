@@ -11,7 +11,7 @@ gravação fora do local e acesso por usuário. Meta do Portão 1: piloto ≥ 30
 | conta | Minha conta (perfil, senha, e-mail, códigos de recuperação do 2FA, sessões abertas, histórico de acesso) e Configurações da empresa (dados, segurança, auditoria) | identity |
 | cameras | Clientes, locais e câmeras; cadastro por URL RTSP com teste de conexão; senha RTSP cifrada; retenção por câmera | identity |
 | access | Grupos de acesso: quais câmeras cada usuário vê e em que dias/horários | identity, cameras |
-| video-pipeline | Ingestão no MediaMTX, ao vivo no navegador, gravação em blocos de 1 min no armazenamento S3, player de gravação e recorte de trecho | cameras |
+| video-pipeline | Ponte (MediaMTX no Windows do cliente) envia por SRT ao MediaMTX da VPS; ao vivo em HLS; gravação na nuvem em clipes de 12 h por 30 dias; player e recorte de trecho | cameras |
 | health | Monitor de saúde: online/offline por câmera, aviso de offline > 5 min | cameras, video-pipeline |
 | ai-detection | Worker Python separado: pessoa/veículo em área desenhada, tempo de permanência, horário, nível de precisão; publica eventos na fila | video-pipeline |
 | events-alerts | Fila de eventos com foto e clipe, assumir/encerrar com histórico, notificação (e-mail e push web), acionar sirene por webhook/relé | identity, cameras, health, ai-detection |
@@ -58,3 +58,8 @@ contagem/mapa de calor, white label, cobrança, integração Moni/Sigma, API pú
 - Plano Básico grava contínuo; plano Pro também gera alertas com IA. Gravação (decidido por Luiz, 03/12): um clipe novo a cada 12 horas, guardados por 30 dias (rotação mensal).
 - IA: RF-DETR (Apache 2.0) no lugar do YOLO da Ultralytics (AGPL, exige licença paga em SaaS fechado). Suposição 5 atualizada.
 - Levantamento completo: doc "Hórus — Levantamento: Minha conta, Configurações, Câmeras e IA" (claude.ai/artifact/5JTZYCdW4Z6sCYuaGpaV5Z).
+
+## Decisões de 03/12/2026 (tarde)
+- Gravação **na nuvem** (opção A): tudo gravado na VPS; custo de armazenamento repassado ao cliente (painel mostra espaço por câmera).
+- Ponte roda em **Windows**; internet fornecida pelo cliente.
+- `cameras` e `video-pipeline` especificados juntos em `specs/SPEC-cameras.md` (aguardando aprovação).
