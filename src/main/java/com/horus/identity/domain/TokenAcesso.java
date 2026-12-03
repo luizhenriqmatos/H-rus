@@ -21,7 +21,8 @@ public class TokenAcesso {
 
     public enum Tipo {
         CONVITE,
-        REDEFINIR_SENHA
+        REDEFINIR_SENHA,
+        TROCAR_EMAIL
     }
 
     @Id
@@ -50,6 +51,10 @@ public class TokenAcesso {
     @Column(name = "usado_em")
     private Instant usadoEm;
 
+    /** Dado extra do token (ex.: o e-mail novo na troca de e-mail). */
+    @Column(length = 254, updatable = false)
+    private String dado;
+
     @Column(name = "criado_em", nullable = false, updatable = false)
     private Instant criadoEm;
 
@@ -61,6 +66,15 @@ public class TokenAcesso {
         this.hashToken = hashToken;
         this.criadoEm = agora;
         this.expiraEm = expiraEm;
+    }
+
+    public TokenAcesso comDado(String dado) {
+        this.dado = dado;
+        return this;
+    }
+
+    public String getDado() {
+        return dado;
     }
 
     public boolean valido(Instant agora) {

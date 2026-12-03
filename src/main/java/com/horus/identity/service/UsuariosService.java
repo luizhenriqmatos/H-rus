@@ -4,6 +4,8 @@ import com.horus.identity.domain.TokenAcesso.Tipo;
 import com.horus.identity.domain.Usuario;
 import com.horus.identity.repository.TokenAcessoRepository;
 import com.horus.identity.repository.UsuarioRepository;
+import com.horus.shared.auditoria.Acao;
+import com.horus.shared.auditoria.Auditoria;
 import java.time.Clock;
 import java.util.List;
 import java.util.UUID;
@@ -18,13 +20,19 @@ public class UsuariosService {
     private final TokenAcessoRepository tokens;
     private final EncerradorDeSessoes sessoes;
     private final Clock relogio;
+    private final Auditoria auditoria;
 
     UsuariosService(
-            UsuarioRepository usuarios, TokenAcessoRepository tokens, EncerradorDeSessoes sessoes, Clock relogio) {
+            UsuarioRepository usuarios,
+            TokenAcessoRepository tokens,
+            EncerradorDeSessoes sessoes,
+            Clock relogio,
+            Auditoria auditoria) {
         this.usuarios = usuarios;
         this.tokens = tokens;
         this.sessoes = sessoes;
         this.relogio = relogio;
+        this.auditoria = auditoria;
     }
 
     public static class NaoEncontrado extends RuntimeException {}
@@ -48,5 +56,6 @@ public class UsuariosService {
         tokens.invalidarPendentes(alvo.getId(), Tipo.CONVITE, relogio.instant());
         tokens.invalidarPendentes(alvo.getId(), Tipo.REDEFINIR_SENHA, relogio.instant());
         sessoes.encerrarTodas(alvo.getEmail());
+        auditoria.registrar(Acao.USUARIO_DESATIVADO, alvo.getEmail());
     }
 }

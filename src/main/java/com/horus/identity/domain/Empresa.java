@@ -27,6 +27,22 @@ public class Empresa implements Persistable<UUID> {
     @Column(name = "criada_em", nullable = false, updatable = false)
     private Instant criadaEm = Instant.now();
 
+    /** CPF (11) ou CNPJ (14), só dígitos. */
+    @Column(length = 14)
+    private String documento;
+
+    @Column(length = 20)
+    private String telefone;
+
+    @Column(name = "fuso_horario", nullable = false, length = 40)
+    private String fusoHorario = "America/Bahia";
+
+    @Column(name = "exigir_2fa_cliente", nullable = false)
+    private boolean exigir2faCliente;
+
+    @Column(name = "sessao_max_horas", nullable = false)
+    private int sessaoMaxHoras = 12;
+
     protected Empresa() {}
 
     public Empresa(String nome) {
@@ -53,6 +69,41 @@ public class Empresa implements Persistable<UUID> {
 
     public String getNome() {
         return nome;
+    }
+
+    public void alterarDados(String nome, String documento, String telefone, String fusoHorario) {
+        this.nome = nome.strip();
+        this.documento = documento;
+        this.telefone = telefone;
+        this.fusoHorario = fusoHorario;
+    }
+
+    public void alterarSeguranca(boolean exigir2faCliente, int sessaoMaxHoras) {
+        if (sessaoMaxHoras < 1 || sessaoMaxHoras > 24) {
+            throw new IllegalArgumentException("Sessão máxima entre 1 e 24 horas");
+        }
+        this.exigir2faCliente = exigir2faCliente;
+        this.sessaoMaxHoras = sessaoMaxHoras;
+    }
+
+    public String getDocumento() {
+        return documento;
+    }
+
+    public String getTelefone() {
+        return telefone;
+    }
+
+    public String getFusoHorario() {
+        return fusoHorario;
+    }
+
+    public boolean isExigir2faCliente() {
+        return exigir2faCliente;
+    }
+
+    public int getSessaoMaxHoras() {
+        return sessaoMaxHoras;
     }
 
     public Instant getCriadaEm() {

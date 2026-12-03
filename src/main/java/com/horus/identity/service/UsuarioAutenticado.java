@@ -59,6 +59,7 @@ public final class UsuarioAutenticado implements UserDetails, CredentialsContain
         return new UsuarioAutenticado(this, true);
     }
 
+    @Override
     public UUID id() {
         return id;
     }

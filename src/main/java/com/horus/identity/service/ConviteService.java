@@ -7,6 +7,8 @@ import com.horus.identity.domain.Usuario;
 import com.horus.identity.repository.EmpresaRepository;
 import com.horus.identity.repository.TokenAcessoRepository;
 import com.horus.identity.repository.UsuarioRepository;
+import com.horus.shared.auditoria.Acao;
+import com.horus.shared.auditoria.Auditoria;
 import com.horus.shared.tenant.TenantContext;
 import java.time.Clock;
 import java.time.Duration;
@@ -38,6 +40,7 @@ public class ConviteService {
     private final TransactionTemplate transacao;
     private final Clock relogio;
     private final Tokens geradorTokens;
+    private final Auditoria auditoria;
 
     ConviteService(
             UsuarioRepository usuarios,
@@ -48,8 +51,10 @@ public class ConviteService {
             EmailsDeAcesso emails,
             TransactionTemplate transacao,
             Clock relogio,
-            Tokens geradorTokens) {
+            Tokens geradorTokens,
+            Auditoria auditoria) {
         this.geradorTokens = geradorTokens;
+        this.auditoria = auditoria;
         this.usuarios = usuarios;
         this.empresas = empresas;
         this.tokens = tokens;
@@ -88,6 +93,8 @@ public class ConviteService {
                     convidado.getId(), Tipo.CONVITE, geradorTokens.hash(token), agora, agora.plus(VALIDADE)));
             return empresas.findById(empresaId).orElseThrow().getNome();
         });
+        auditoria.registrar(
+                Acao.CONVITE_ENVIADO, normalizado + " (" + papel.name().toLowerCase() + ")");
         // Envia só depois de gravar: se o banco falhar, ninguém recebe um link que não funciona.
         emails.convite(normalizado, nomeEmpresa, quemConvida, token);
     }
@@ -107,15 +114,16 @@ public class ConviteService {
         politica.validar(senha, aberto.email());
         String hash = codificador.encode(senha);
         Instant agora = relogio.instant();
-        TenantContext.comoSistema(() -> transacao.execute(status -> {
+        Usuario aceito = TenantContext.comoSistema(() -> transacao.execute(status -> {
             TokenAcesso t = conviteValido(token)
                     .orElseThrow(() -> new CadastroRecusado("token", "Convite inválido ou expirado."));
             Usuario usuario = usuarios.findById(t.getUsuarioId()).orElseThrow();
             usuario.definirNome(nome);
             usuario.definirSenha(hash);
             t.usar(agora);
-            return null;
+            return usuario;
         }));
+        auditoria.registrar(aceito.getEmpresaId(), aceito.getId(), Acao.CONVITE_ACEITO, aceito.getEmail());
     }
 
     private Optional<TokenAcesso> conviteValido(String token) {

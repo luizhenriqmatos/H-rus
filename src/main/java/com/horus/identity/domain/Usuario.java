@@ -86,6 +86,16 @@ public class Usuario {
         this.totpAtivo = true;
     }
 
+    public void trocarEmail(String novo) {
+        this.email = normalizarEmail(novo);
+    }
+
+    /** Apaga o 2FA: no próximo login a pessoa configura de novo (se o papel exigir). */
+    public void redefinir2fa() {
+        this.totpSegredoCifrado = null;
+        this.totpAtivo = false;
+    }
+
     public void prepararSegredo2fa(String segredoCifrado) {
         this.totpSegredoCifrado = segredoCifrado;
         this.totpAtivo = false;

@@ -6,4 +6,7 @@ import java.util.UUID;
 public interface PertenceAEmpresa {
 
     UUID empresaId();
+
+    /** Id do próprio usuário. */
+    UUID id();
 }

@@ -5,6 +5,8 @@ import com.horus.identity.domain.TokenAcesso.Tipo;
 import com.horus.identity.domain.Usuario;
 import com.horus.identity.repository.TokenAcessoRepository;
 import com.horus.identity.repository.UsuarioRepository;
+import com.horus.shared.auditoria.Acao;
+import com.horus.shared.auditoria.Auditoria;
 import com.horus.shared.tenant.TenantContext;
 import java.time.Clock;
 import java.time.Duration;
@@ -32,6 +34,7 @@ public class RecuperacaoSenhaService {
     private final TransactionTemplate transacao;
     private final Clock relogio;
     private final Tokens geradorTokens;
+    private final Auditoria auditoria;
 
     RecuperacaoSenhaService(
             UsuarioRepository usuarios,
@@ -42,8 +45,10 @@ public class RecuperacaoSenhaService {
             EncerradorDeSessoes sessoes,
             TransactionTemplate transacao,
             Clock relogio,
-            Tokens geradorTokens) {
+            Tokens geradorTokens,
+            Auditoria auditoria) {
         this.geradorTokens = geradorTokens;
+        this.auditoria = auditoria;
         this.usuarios = usuarios;
         this.tokens = tokens;
         this.codificador = codificador;
@@ -81,16 +86,17 @@ public class RecuperacaoSenhaService {
 
     public void redefinir(String token, String senha) {
         Instant agora = relogio.instant();
-        String email = TenantContext.comoSistema(() -> transacao.execute(status -> {
+        Usuario alterado = TenantContext.comoSistema(() -> transacao.execute(status -> {
             TokenAcesso t = valido(token)
                     .orElseThrow(() -> new CadastroRecusado("token", "Link inválido ou expirado. Peça um novo."));
             Usuario u = usuarios.findById(t.getUsuarioId()).orElseThrow();
             politica.validar(senha, u.getEmail());
             u.definirSenha(codificador.encode(senha));
             t.usar(agora);
-            return u.getEmail();
+            return u;
         }));
-        sessoes.encerrarTodas(email);
+        sessoes.encerrarTodas(alterado.getEmail());
+        auditoria.registrar(alterado.getEmpresaId(), alterado.getId(), Acao.SENHA_REDEFINIDA, alterado.getEmail());
     }
 
     private Optional<TokenAcesso> valido(String token) {

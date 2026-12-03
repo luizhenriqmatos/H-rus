@@ -55,6 +55,6 @@ contagem/mapa de calor, white label, cobrança, integração Moni/Sigma, API pú
 - Novo módulo `conta` antes de `cameras` (pedido do Luiz após usar o painel).
 - Piloto: 3 câmeras Intelbras. Servidor de vídeo: Qnax ou HostGator (em decisão).
 - Ponte Hórus = PC (tipo NVR) no cliente, enviando o vídeo por conexão de saída.
-- Plano Básico grava contínuo; plano Pro também gera alertas com IA. Dias de retenção padrão: a definir.
+- Plano Básico grava contínuo; plano Pro também gera alertas com IA. Gravação (decidido por Luiz, 03/12): um clipe novo a cada 12 horas, guardados por 30 dias (rotação mensal).
 - IA: RF-DETR (Apache 2.0) no lugar do YOLO da Ultralytics (AGPL, exige licença paga em SaaS fechado). Suposição 5 atualizada.
 - Levantamento completo: doc "Hórus — Levantamento: Minha conta, Configurações, Câmeras e IA" (claude.ai/artifact/5JTZYCdW4Z6sCYuaGpaV5Z).
