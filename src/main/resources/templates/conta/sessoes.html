@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: pagina(titulo='Sessões abertas', ativo='conta', conteudo=~{::main})}">
+<body>
+<main class="pagina pagina-estreita">
+    <header class="cabecalho">
+        <p class="rotulo">Minha conta</p>
+        <h1>Sessões abertas</h1>
+        <p class="apoio">Aparelhos conectados à sua conta agora. Não reconhece algum? Encerre e troque a senha.</p>
+    </header>
+
+    <nav class="abas" aria-label="Seções da conta">
+        <a th:href="@{/conta}">Perfil e segurança</a>
+        <a class="ativo" th:href="@{/conta/sessoes}" aria-current="page">Sessões abertas</a>
+        <a th:href="@{/conta/acessos}">Histórico de acesso</a>
+    </nav>
+
+    <p class="aviso" role="status" th:if="${aviso}" th:text="${aviso}">Feito.</p>
+
+    <section class="cartao tabela-cartao" aria-label="Sessões">
+        <table class="tabela">
+            <thead><tr><th scope="col">Aparelho</th><th scope="col">Rede</th><th scope="col">Início</th>
+                <th scope="col">Último uso</th><th scope="col"><span class="sr">Ações</span></th></tr></thead>
+            <tbody>
+            <tr th:each="s : ${sessoes}">
+                <td><span th:text="${s.navegador()}">Chrome no Windows</span>
+                    <span class="selo selo-ok" th:if="${s.esta()}">Esta sessão</span></td>
+                <td class="mono" th:text="${s.ip()}">200.1.2.3</td>
+                <td th:text="${hora.formatar(s.inicio())}">03/12/2026 10:00</td>
+                <td th:text="${hora.formatar(s.ultimoUso())}">03/12/2026 10:30</td>
+                <td class="acoes">
+                    <form method="post" th:unless="${s.esta()}" th:action="@{/conta/sessoes/{id}/encerrar(id=${s.id()})}">
+                        <button class="botao botao-texto" type="submit">Encerrar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <form method="post" th:action="@{/conta/sessoes/encerrar-outras}" th:if="${sessoes.size() > 1}">
+        <button class="botao" type="submit">Encerrar todas as outras</button>
+    </form>
+</main>
+</body>
+</html>

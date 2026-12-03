@@ -10,4 +10,6 @@ public interface TentativaLoginRepository extends JpaRepository<TentativaLogin, 
     long countByEmailAndIpAndSucessoFalseAndEmAfter(String email, String ip, Instant desde);
 
     List<TentativaLogin> findByEmailOrderByEmDesc(String email);
+
+    List<TentativaLogin> findTop20ByEmailOrderByEmDesc(String email);
 }

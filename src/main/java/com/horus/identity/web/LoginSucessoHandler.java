@@ -43,6 +43,7 @@ class LoginSucessoHandler implements AuthenticationSuccessHandler {
             resposta.sendRedirect(requisicao.getContextPath() + "/2fa/configurar");
         } else {
             tentativas.registrarAcesso(usuario.id());
+            Sessoes.marcarAparelho(requisicao);
             padrao.onAuthenticationSuccess(requisicao, resposta, autenticacao);
         }
     }

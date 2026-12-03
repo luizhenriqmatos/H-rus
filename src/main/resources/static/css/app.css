@@ -161,3 +161,4 @@ h1 em { font-style: normal; color: var(--live-wire); }
 .cartao .aviso { margin-top: 12px; }
 .codigos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; padding: 16px; list-style: none; background: var(--sup-2); border-radius: var(--raio-campo); }
 .codigos li { font: 500 15px/1.6 var(--fonte-mono); color: var(--texto); letter-spacing: 0.05em; }
+.selo-erro { color: var(--alerta); }

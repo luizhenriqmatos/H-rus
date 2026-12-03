@@ -1,5 +1,6 @@
 package com.horus.identity.web;
 
+import com.horus.identity.service.SessoesAbertas;
 import com.horus.identity.service.UsuarioAutenticado;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -50,5 +51,14 @@ public class Sessoes {
     public void entrarCompleto(
             UsuarioAutenticado usuario, HttpServletRequest requisicao, HttpServletResponse resposta) {
         entrar(usuario, usuario.getAuthorities(), requisicao, resposta);
+        marcarAparelho(requisicao);
+    }
+
+    /** Guarda navegador e rede na sessão, para a lista de Sessões abertas. */
+    public static void marcarAparelho(HttpServletRequest requisicao) {
+        var sessao = requisicao.getSession(true);
+        sessao.setAttribute(
+                SessoesAbertas.ATRIBUTO_NAVEGADOR, SessoesAbertas.resumirNavegador(requisicao.getHeader("User-Agent")));
+        sessao.setAttribute(SessoesAbertas.ATRIBUTO_IP, requisicao.getRemoteAddr());
     }
 }

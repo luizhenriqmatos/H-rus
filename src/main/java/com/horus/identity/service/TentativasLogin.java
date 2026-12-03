@@ -50,6 +50,12 @@ public class TentativasLogin {
                 >= MAXIMO_FALHAS;
     }
 
+    /** Últimas 20 tentativas na conta (inclusive com o e-mail digitado errado na senha). */
+    @Transactional(readOnly = true)
+    public java.util.List<TentativaLogin> ultimas(String email) {
+        return tentativas.findTop20ByEmailOrderByEmDesc(Usuario.normalizarEmail(email));
+    }
+
     @Transactional
     public void registrar(String email, UUID empresaId, Motivo motivo, String ip) {
         tentativas.save(new TentativaLogin(email == null ? "" : email, empresaId, motivo, ip, relogio.instant()));
